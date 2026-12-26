@@ -1,0 +1,16 @@
+{
+  "name": "palpiteiro-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 migrations apply palpiteiro --local",
+    "db:remote": "wrangler d1 migrations apply palpiteiro --remote",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/unit.test.js test/sync.test.js",
+    "test:api": "node --test test/api.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
