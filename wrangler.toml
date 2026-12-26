@@ -11,7 +11,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "palpiteiro"
-database_id = "00000000-0000-0000-0000-000000000000" # troque pelo id de: npx wrangler d1 create palpiteiro
+database_id = "a78a89da-7fc7-47fc-9f16-6212ab839ff5"
 migrations_dir = "migrations"
 
 [triggers]

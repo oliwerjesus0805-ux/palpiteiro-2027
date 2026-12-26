@@ -7,6 +7,7 @@
     "db:local": "wrangler d1 migrations apply palpiteiro --local",
     "db:remote": "wrangler d1 migrations apply palpiteiro --remote",
     "deploy": "wrangler deploy",
+    "publicar": "wrangler d1 migrations apply palpiteiro --remote && wrangler deploy",
     "test": "node --test test/unit.test.js test/sync.test.js",
     "test:api": "node --test test/api.test.js"
   },
