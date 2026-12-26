@@ -1,0 +1,1 @@
+# palpiteiro-2027
