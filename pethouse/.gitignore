@@ -1,3 +1,9 @@
 node_modules
 dist
 pethouse-previa.html
+.taste-skill
+.env
+.env.*
+# material do ProfitizeBuild: a licença não permite publicar, e este repositório é público (vai no zip de backup)
+CLAUDE.md
+.claude/skills/
