@@ -4,18 +4,29 @@
       <span class="hero__mascara"><span class="hero__linha">Casa de bicho</span></span>
       <span class="hero__mascara"><span class="hero__linha">não fecha</span></span>
     </h1>
-    <ul class="hero__pilulas">
-      <li class="pilula hero__pilula hero__pilula--1" style="--giro:-6deg"><span class="pilula__mascara"><span class="pilula__texto">Clínica 24 horas</span></span></li>
-      <li class="pilula hero__pilula hero__pilula--2" style="--giro:3deg"><span class="pilula__mascara"><span class="pilula__texto">Hotel e day care</span></span></li>
-      <li class="pilula hero__pilula hero__pilula--3" style="--giro:-4deg"><span class="pilula__mascara"><span class="pilula__texto">Banho e tosa</span></span></li>
+    <ul class="hero__pilulas" aria-hidden="true">
+      <li class="pilula hero__pilula hero__pilula--1" style="--giro:-6deg"><span class="pilula__mascara"><span class="pilula__texto">Banho e tosa</span></span></li>
+      <li class="pilula hero__pilula hero__pilula--2" style="--giro:3deg"><span class="pilula__mascara"><span class="pilula__texto">Hotel</span></span></li>
+      <li class="pilula hero__pilula hero__pilula--3" style="--giro:-4deg"><span class="pilula__mascara"><span class="pilula__texto">Day care</span></span></li>
     </ul>
+  </div>
+  <div class="hero__info">
+    <p class="hero__frase"><strong>{{nome}}</strong> é clínica veterinária, pet shop, banho e tosa, hotel e day care. <span class="hero__onde"><b>Presidente Médici, Chapecó.</b> <b>Aberto 24 horas.</b></span></p>
+    <div class="hero__acoes">
+      <a class="botao botao--grande" href="{{contato_href}}" {{contato_alvo}} data-magnetico><span class="botao__fundo" aria-hidden="true"></span><span class="botao__texto">{{contato_frase}}</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 L11.5 4.5 M5.5 4.5 H11.5 V10.5"/></svg></span></a>
+      <a class="link-forte" href="#agendar">Pedir horário</a>
+    </div>
   </div>
 
   <div class="hero__cena">
-    <img class="hero__poster" src="/img/hero-base.webp" width="1280" height="720" fetchpriority="high"
-      alt="Uma veterinária e um tutor andando com placas que formam o nome pet house, com um salsicha e um gato frajola">
-    <video class="hero__video" muted playsinline loop preload="auto" aria-hidden="true" data-src="./video/hero.mp4"></video>
-    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="bicho bicho--cao"><div class="bicho__anda">
+        <img class="bicho__rabo" src="/img/hero/cao-rabo.webp" width="904" height="512" alt="">
+        <img class="bicho__corpo" src="/img/hero/cao-corpo.webp" width="904" height="512" alt="Desenho de um cachorro de coleira andando" fetchpriority="high">
+      </div><svg class="bicho__chao" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 C 60 3, 130 8, 200 6 S 340 4, 396 6"/></svg></div>
+      <div class="bicho bicho--gato"><div class="bicho__anda">
+        <img class="bicho__rabo" src="/img/hero/gato-rabo.webp" width="664" height="512" alt="">
+        <img class="bicho__corpo" src="/img/hero/gato-corpo.webp" width="664" height="512" alt="Desenho de um gato andando logo à frente" fetchpriority="high">
+      </div><svg class="bicho__chao" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 C 60 3, 130 8, 200 6 S 340 4, 396 6"/></svg></div>
   </div>
 
   <svg class="hero__laco hero__laco--esq" viewBox="0 0 300 760" aria-hidden="true">

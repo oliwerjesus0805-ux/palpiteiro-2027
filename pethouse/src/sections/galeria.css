@@ -1,0 +1,30 @@
+/* Fita de fotos */
+.vitrine { overflow: hidden; padding-block: calc(40 * var(--su)) calc(20 * var(--su)); background: var(--fundo); }
+.vitrine__trilho { display: flex; gap: 14px; width: max-content; will-change: transform; }
+.vitrine__foto {
+  flex: none; width: calc(300 * var(--su)); aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--papel-2);
+}
+.vitrine__foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .vitrine__foto { width: calc(200 * var(--su)); } }
+
+/* Galeria */
+.pacientes { background: var(--fundo); padding-block: calc(120 * var(--su)) calc(60 * var(--su)); }
+.pacientes .cabeca { margin-bottom: calc(48 * var(--su)); }
+.pacientes__grade {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(24 * var(--su));
+  max-width: calc(1080px + 2 * var(--borda)); margin: 0 auto; padding-inline: var(--borda);
+}
+.caso { position: relative; }
+.caso__moldura { display: block; width: 100%; border-radius: 14px; overflow: hidden; }
+.caso__moldura:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 14px; }
+.caso__img { display: block; position: relative; aspect-ratio: 1; background: var(--papel-2); transform-origin: 50% 50%; }
+.caso__foto, .caso__desenho { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.caso__desenho { visibility: hidden; }
+.caso__pincel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.caso__pincel image { filter: hue-rotate(var(--giro-tinta)); }
+.caso__pincel .traco-tinta { fill: none; stroke: var(--tinta); stroke-linecap: round; stroke-linejoin: round; }
+.caso__pincel .traco-mascara { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+
+.ilustrativas { max-width: calc(1080px + 2 * var(--borda)); margin: 14px auto 0; padding-inline: var(--borda); font-size: 14px; color: var(--texto-2); }
+.vitrine .ilustrativas { max-width: none; }
+@media (max-width: 760px) { .pacientes__grade { grid-template-columns: 1fr 1fr; gap: 12px; } }

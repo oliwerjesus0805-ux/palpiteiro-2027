@@ -1,0 +1,63 @@
+<!-- Pedido de horário: monta a mensagem no próprio aparelho (motion/pedido.js). Nada vai para servidor nem fica salvo. -->
+<section class="agendar" id="agendar" aria-labelledby="agendar-titulo">
+  <div class="agendar__esq">
+    <header class="cabeca cabeca--esq">
+    <div class="titulo-duplo" data-titulo-duplo>
+      <h2 class="titulo-duplo__preto display" id="agendar-titulo">Peça um horário,<br>a gente confirma</h2>
+      <p class="titulo-duplo__tinta display" aria-hidden="true">Peça um horário,<br>a gente confirma</p>
+    </div>
+  </header>
+    <div class="urgencia">
+      <p class="urgencia__titulo display">É urgência? Ligue.</p>
+      <p>Não preencha formulário. Ligue e avise que está a caminho.</p>
+      <a class="botao botao--claro botao--grande" href="tel:{{telefone}}" aria-label="Ligar para {{telefone_exibido}}" data-magnetico><span class="botao__fundo" aria-hidden="true"></span><span class="botao__texto">{{telefone_exibido}}</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 L11.5 4.5 M5.5 4.5 H11.5 V10.5"/></svg></span></a>
+    </div>
+  </div>
+  <form class="pedido" data-pedido data-zap="{{zap}}" data-nome="{{nome}}" action="#agendar" autocomplete="on">
+    <noscript><p class="pedido__aviso">O formulário precisa de JavaScript. Peça o horário pelo telefone {{telefone_exibido}}.</p></noscript>
+    <div class="pedido__campos">
+      <div class="campo" data-campo>
+        <label for="f-tutor">Seu nome</label>
+        <input id="f-tutor" name="tutor" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-tutor-erro">
+        <p class="campo__erro" id="f-tutor-erro" hidden></p>
+      </div>
+      <div class="campo" data-campo>
+        <label for="f-pet">Nome do pet</label>
+        <input id="f-pet" name="pet" type="text" autocomplete="off" maxlength="60" required aria-describedby="f-pet-erro">
+        <p class="campo__erro" id="f-pet-erro" hidden></p>
+      </div>
+      <div class="campo" data-campo>
+        <label for="f-especie">Espécie</label>
+        <select id="f-especie" name="especie" required aria-describedby="f-especie-erro"><option value="">Escolha</option><option>Cachorro</option><option>Gato</option><option>Outro</option></select>
+        <p class="campo__erro" id="f-especie-erro" hidden></p>
+      </div>
+      <div class="campo" data-campo>
+        <label for="f-servico">Serviço</label>
+        <select id="f-servico" name="servico" required aria-describedby="f-servico-erro"><option value="">Escolha</option><option>Atendimento veterinário</option><option>Banho e tosa</option><option>Day care</option><option>Hotel</option><option>Pet shop</option></select>
+        <p class="campo__erro" id="f-servico-erro" hidden></p>
+      </div>
+      <div class="campo" data-campo>
+        <label for="f-data">Data preferida</label>
+        <input id="f-data" name="data" type="date" required aria-describedby="f-data-erro">
+        <p class="campo__erro" id="f-data-erro" hidden></p>
+      </div>
+      <div class="campo" data-campo>
+        <label for="f-turno">Turno preferido</label>
+        <select id="f-turno" name="turno" required aria-describedby="f-turno-erro"><option value="">Escolha</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select>
+        <p class="campo__erro" id="f-turno-erro" hidden></p>
+      </div>
+    </div>
+    <p class="pedido__aviso"><strong>O horário pedido depende de confirmação da clínica.</strong></p>
+    <button class="botao botao--grande" type="submit"><span class="botao__fundo" aria-hidden="true"></span><span class="botao__texto">{{form_botao}}</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 L11.5 4.5 M5.5 4.5 H11.5 V10.5"/></svg></span></button>
+    <p class="pedido__privacidade">Estes dados só montam a mensagem no seu aparelho. O site não guarda nada. <a href="./privacidade.html">Ler a política de privacidade</a></p>
+    <div class="pedido__pronto" data-pronto tabindex="-1" hidden>
+      <p class="pedido__pronto-titulo">Seu pedido está montado. Falta enviar.</p>
+      <pre data-mensagem></pre>
+      <div class="pedido__pronto-acoes">
+        <button class="botao-simples" type="button" data-copiar-mensagem>Copiar mensagem</button>
+        <a class="botao-simples" href="tel:{{telefone}}">Ligar e pedir</a>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" data-pedido-aviso></p>
+  </form>
+</section>

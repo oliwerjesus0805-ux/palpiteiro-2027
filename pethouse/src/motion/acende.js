@@ -61,7 +61,7 @@ export function acende() {
   ScrollTrigger.create({
     trigger: secao,
     start: 'top top',
-    end: () => `+=${innerHeight * (celular ? 1.8 : 2.2)}`,
+    end: () => `+=${innerHeight * (celular ? 1.4 : 1.6)}`,
     pin: secao.querySelector('.sobre__palco'),
     pinSpacing: true,
     refreshPriority: 1,

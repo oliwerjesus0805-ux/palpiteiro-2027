@@ -17,12 +17,12 @@
   transform: translate(2px, 2px); pointer-events: none; user-select: none;
 }
 
-.pilula--site { font-size: calc(16 * var(--su)); }
+.pilula--site { font-size: max(14px, calc(16 * var(--su))); }
 @media (max-width: 760px) {
   .secao { padding-block: calc(88 * var(--su)); }
   .titulo-duplo { font-size: calc(40 * var(--su)); }
   .cabeca { grid-template-columns: 1fr; gap: 14px; margin-bottom: calc(36 * var(--su)); }
   .cabeca .titulo-duplo { grid-column: 1; text-align: left; }
   .cabeca__rotulo { padding-top: 0; }
-  .pilula--site { font-size: calc(13 * var(--su)); }
+  .pilula--site { font-size: 14px; }
 }

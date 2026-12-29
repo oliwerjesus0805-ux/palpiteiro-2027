@@ -20,5 +20,5 @@
   .sobre__texto { font-size: calc(30 * var(--su)); max-width: 13em; }
   .sobre__pilula--1 { left: 4%; top: 22%; }
   .sobre__pilula--2 { right: 4%; top: auto; bottom: 22%; }
-  .sobre__pilula--3 { left: 10%; bottom: 12%; margin-left: 0; }
+  .sobre__pilula--3 { left: 10%; bottom: 14%; margin-left: 0; }
 }

@@ -2,17 +2,17 @@
    <html>). A tinta pinta título, fio, laços, ilustração do hero (recolorida no canvas), o bloco dos depoimentos e o
    rodapé. */
 :root {
-  --tinta: #d8380f;            /* a cor da marca */
-  --tinta-apagada: rgb(216 56 15 / 0.36); /* letra do manifesto antes de acender */
-  --tinta-escura: #a82a0a;     /* hover e clique sobre a tinta */
+  --tinta: #2b3ff2;            /* a cor da marca */
+  --tinta-apagada: rgb(43 63 242 / 0.36); /* letra do manifesto antes de acender */
+  --tinta-escura: #1b28b8;     /* hover e clique sobre a tinta */
   --fundo-hero: #ffffff;       /* hero e abertura: branco em todos os temas */
   --fundo: #ffffff;            /* resto da página: branco, igual ao hero */
-  --papel: #fffdf9;            /* pílulas claras, cartões */
+  --papel: #ffffff;            /* pílulas claras, cartões */
   --papel-2: #f1f2f4;          /* pílulas claras, balões do FAQ, fundo das fotos: cinza neutro (o creme ficava sujo no branco) */
   --preto: #101016;            /* pílulas, botão, texto forte */
   --texto: #17171f;
   --texto-2: #5b5a66;          /* apoio */
-  --sobre-tinta: #fffdf9;      /* texto em cima da tinta */
+  --sobre-tinta: #ffffff;      /* texto em cima da tinta */
 
   --f: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -23,7 +23,7 @@
   --mola: cubic-bezier(0.34, 1.56, 0.64, 1);  /* easeOutBack */
 
   --borda: clamp(16px, 1.7vw, 28px);          /* margem lateral */
-  --giro-tinta: 139deg;                          /* quanto girar o matiz das imagens desenhadas em cobalto */
+  --giro-tinta: 0deg;                          /* quanto girar o matiz das imagens desenhadas em cobalto */
 }
 
 /* temas para comparar ao vivo (?tema=nome) */
@@ -31,9 +31,9 @@ html.tema-folha {
   --tinta: #138a4a; --tinta-apagada: rgb(19 138 74 / 0.34); --tinta-escura: #0c6534;
   --giro-tinta: -86deg;
 }
-html.tema-cobalto {
-  --tinta: #2b3ff2; --tinta-apagada: rgb(43 63 242 / 0.36); --tinta-escura: #1b28b8;
-  --giro-tinta: 0deg;
+html.tema-tomate {
+  --tinta: #d8380f; --tinta-apagada: rgb(216 56 15 / 0.36); --tinta-escura: #a82a0a;
+  --giro-tinta: 139deg;
 }
 html.tema-uva {
   --tinta: #6a2cf0; --tinta-apagada: rgb(106 44 240 / 0.34); --tinta-escura: #4d16c4;

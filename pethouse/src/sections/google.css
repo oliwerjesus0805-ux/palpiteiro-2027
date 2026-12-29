@@ -1,0 +1,18 @@
+/* A nota do Google num bloco da tinta */
+.google { background: var(--fundo); padding: calc(60 * var(--su)) var(--borda) 0; }
+.google__bloco {
+  display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: calc(90 * var(--su));
+  padding: calc(90 * var(--su)) 24px; border-radius: 22px; background: var(--tinta); color: var(--sobre-tinta);
+}
+.google__nota { min-width: 1.28em; font-size: clamp(150px, calc(360 * var(--su)), 360px); line-height: 0.8; font-variant-numeric: tabular-nums; }
+.google__texto { display: grid; justify-items: start; gap: 12px; font-size: 18px; }
+.google__texto .botao { margin-top: 14px; }
+.google__titulo { font-size: clamp(40px, calc(62 * var(--su)), 62px); }
+.google__estrelas { width: 190px; height: auto; }
+.google__vazias path { fill: rgb(255 255 255 / 0.28); }
+.google__cheias path { fill: var(--sobre-tinta); }
+.google a:focus-visible { outline-color: var(--sobre-tinta); }
+@media (max-width: 760px) {
+  .google__bloco { grid-template-columns: 1fr; justify-content: start; gap: 26px; padding: 40px 24px; border-radius: 18px; }
+  .google__nota { font-size: 46vw; }
+}

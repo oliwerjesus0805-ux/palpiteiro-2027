@@ -10,37 +10,37 @@
 .rodape__linha { display: block; }
 .rodape__contato, .rodape__bloco { display: grid; justify-items: start; gap: 6px; align-content: start; }
 .rodape__colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-top: 10px; }
-.rodape__rotulo { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.62; margin-bottom: 6px; }
+.rodape__rotulo { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.9; margin-bottom: 6px; }
 .rodape__rotulo--2 { margin-top: 18px; }
-.rodape__texto { font-size: 15px; line-height: 1.5; }
+.rodape__texto { font-size: 16px; line-height: 1.5; }
 .rodape__link {
-  position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 16px; line-height: 1.5;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
-  transition: background-size 0.35s var(--sai);
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; line-height: 1.5;
+  text-decoration: underline transparent 1.5px; text-underline-offset: 5px; transition: text-decoration-color 0.25s var(--sai);
 }
-@media (hover: hover) { html:not(.is-scrolling) .rodape__link:hover { background-size: 100% 1.5px; } }
-.rodape__link:focus-visible { background-size: 100% 1.5px; outline-color: var(--sobre-tinta); }
+@media (hover: hover) { html:not(.is-scrolling) .rodape__link:hover { text-decoration-color: currentColor; } }
+.rodape__link:focus-visible { text-decoration-color: currentColor; outline-color: var(--sobre-tinta); }
 .rodape__link--seta svg { width: 13px; height: 13px; transition: rotate 0.35s var(--mola); }
 .rodape__link--seta path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { html:not(.is-scrolling) .rodape__link--seta:hover svg { rotate: 45deg; } }
 .rodape .botao:focus-visible, .rodape a:focus-visible { outline-color: var(--sobre-tinta); }
 
 .rodape__nome { padding: calc(90 * var(--su)) var(--borda) 0; }
-.rodape__marca { width: 100%; height: calc(26vw); overflow: visible; transform-origin: 50% 100%; color: var(--sobre-tinta); }
+.rodape__marca { width: 100%; height: 17.5vw; overflow: visible; transform-origin: 50% 100%; color: var(--sobre-tinta); }
 .rodape__marca path { vector-effect: non-scaling-stroke; stroke-width: max(18px, 2.7vw); }
 .rodape__pe {
   display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  margin-top: calc(40 * var(--su)); padding: 20px var(--borda) 24px; border-top: 1px solid rgb(255 255 255 / 0.22);
-  font-size: 13px;
+  margin-top: calc(40 * var(--su)); padding: 20px var(--borda) 24px;
+  font-size: 14px; align-items: center;
 }
-.rodape__pe .rodape__link { font-size: 13px; }
-.rodape__rt { flex-basis: 100%; opacity: 0.78; }
+.rodape__pe .rodape__link { font-size: 14px; }
+.rodape__rt { flex-basis: 100%; opacity: 1; }
+@media (max-width: 1000px) { .rodape__topo { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
 @media (max-width: 760px) {
   .rodape__topo { grid-template-columns: 1fr; gap: 48px; }
   .rodape__titulo { font-size: calc(40 * var(--su)); }
   .rodape__colunas { grid-template-columns: 1fr 1fr; }
-  .rodape__marca { height: 30vw; }
+  .rodape__marca { height: 20vw; }
   .rodape__marca path { stroke-width: 2.9vw; }
-  .rodape__link { min-height: 40px; }
+  .rodape__pe { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   .rodape__contato, .rodape__bloco { gap: 0; }
 }

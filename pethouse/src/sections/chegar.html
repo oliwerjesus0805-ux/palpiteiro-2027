@@ -1,0 +1,22 @@
+<!-- Como chegar: a placa de número de casa balança no prego. Sem mapa embutido: o mapa só abre no Google, por clique. -->
+<section class="chegar" id="chegar" aria-labelledby="chegar-titulo">
+  <div class="chegar__placa" aria-hidden="true">
+    <svg class="chegar__fio" viewBox="0 0 200 90"><path d="M20 90 L100 10 L180 90"/><circle cx="100" cy="10" r="7"/></svg>
+    <div class="placa"><span class="placa__rua display">R. Sete de Setembro</span><span class="placa__numero display">439 D</span></div>
+  </div>
+  <div class="chegar__texto">
+    <header class="cabeca cabeca--esq">
+    <div class="titulo-duplo" data-titulo-duplo>
+      <h2 class="titulo-duplo__preto display" id="chegar-titulo">Como<br>chegar</h2>
+      <p class="titulo-duplo__tinta display" aria-hidden="true">Como<br>chegar</p>
+    </div>
+  </header>
+    <address class="chegar__endereco" data-endereco>R. Sete de Setembro, 439 D<br>Presidente Médici, Chapecó, SC<br>89801-140</address>
+    <p class="chegar__nota">Entrada, banheiro e estacionamento acessíveis para cadeira de rodas.</p>
+    <div class="chegar__acoes">
+      <a class="botao botao--grande" href="{{rota}}" target="_blank" rel="noopener" data-magnetico><span class="botao__fundo" aria-hidden="true"></span><span class="botao__texto">Abrir rota no Google Maps</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 L11.5 4.5 M5.5 4.5 H11.5 V10.5"/></svg></span></a>
+      <button class="botao-simples" type="button" data-copiar-endereco>Copiar endereço</button>
+    </div>
+    <p class="sr" aria-live="polite" data-copiar-aviso></p>
+  </div>
+</section>

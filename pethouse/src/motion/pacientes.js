@@ -1,4 +1,4 @@
-// Pacientes: cada card abre de um recorte pequeno com canto redondo enquanto a foto de dentro assenta de uma
+// Galeria: cada card abre de um recorte pequeno com canto redondo enquanto a foto de dentro assenta de uma
 // inclinação em 3D (por tempo, uma vez, quando o card entra). No hover (ou no toque), um pincel grosso da tinta
 // atravessa o card em zigue-zague e, logo atrás dele, aparece o desenho do mesmo bicho; saindo, o desenho recolhe.
 import gsap from 'gsap';
@@ -59,11 +59,14 @@ export function pacientes() {
     };
     desenha();
     let tw;
-    const abrir = () => { tw?.kill(); tw = gsap.to(v, { s: L, duration: reduzido ? 0.01 : 0.95 * (1 - v.s / L) + 0.05, ease: 'power1.inOut', onUpdate: desenha }); card.classList.add('is-desenho'); };
-    const fechar = () => { tw?.kill(); tw = gsap.to(v, { s: 0, duration: reduzido ? 0.01 : 0.55 * (v.s / L) + 0.05, ease: 'power2.in', onUpdate: desenha }); card.classList.remove('is-desenho'); };
-    if (toque) {
-      card.addEventListener('click', () => (card.classList.contains('is-desenho') ? fechar() : abrir()));
-    } else {
+    const abrir = () => { tw?.kill(); tw = gsap.to(v, { s: L, duration: reduzido ? 0.01 : 0.95 * (1 - v.s / L) + 0.05, ease: 'power1.inOut', onUpdate: desenha }); card.classList.add('is-desenho'); moldura.setAttribute('aria-pressed', 'true'); };
+    const fechar = () => { tw?.kill(); tw = gsap.to(v, { s: 0, duration: reduzido ? 0.01 : 0.55 * (v.s / L) + 0.05, ease: 'power2.in', onUpdate: desenha }); card.classList.remove('is-desenho'); moldura.setAttribute('aria-pressed', 'false'); };
+    // toque, Enter e espaço chegam como clique; no mouse, quem abre é o movimento (detail > 0 é clique de mouse)
+    moldura.addEventListener('click', (e) => {
+      if (!toque && e.detail > 0) return;
+      if (card.classList.contains('is-desenho')) fechar(); else abrir();
+    });
+    if (!toque) {
       // abre com o mouse se mexendo de verdade em cima do card (a página rolando por baixo do cursor parado não abre);
       // pointermove e não só pointerenter: depois de rolar, o cursor pode já estar dentro do card
       card.addEventListener('pointermove', (e) => {

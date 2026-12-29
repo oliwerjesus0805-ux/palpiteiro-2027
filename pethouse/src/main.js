@@ -7,7 +7,6 @@ import { scrollbar } from './motion/scrollbar.js';
 import './motion/rolando.js';
 import { abertura } from './motion/abertura.js';
 import { entradaHero } from './motion/hero.js';
-import { videoHero } from './motion/video.js';
 import { fita } from './motion/fita.js';
 import { botoes } from './motion/botoes.js';
 import { barra } from './motion/barra.js';
@@ -16,7 +15,9 @@ import { acende } from './motion/acende.js';
 import { vitrine } from './motion/vitrine.js';
 import { pacientes } from './motion/pacientes.js';
 import { fio } from './motion/fio.js';
-import { baralho } from './motion/baralho.js';
+import { nota } from './motion/nota.js';
+import { pedido } from './motion/pedido.js';
+import { copiar } from './motion/copiar.js';
 import { faq } from './motion/faq.js';
 import { rodape } from './motion/rodape.js';
 import { agora } from './motion/agora.js';
@@ -32,7 +33,8 @@ agora();
 titulosDuplos();
 fita();
 const hero = entradaHero();
-const video = videoHero();
+pedido();
+copiar();
 
 // as seções abaixo da dobra se montam depois da abertura (nada de trabalho pesado enquanto ela anima) e com as fontes
 // no lugar (o fio passa pelo meio das palavras)
@@ -45,7 +47,7 @@ function montarSecoes() {
     vitrine({ lenis });
     pacientes();
     fio();
-    baralho();
+    nota();
     faq();
     rodape();
     ScrollTrigger.refresh();
@@ -54,6 +56,6 @@ function montarSecoes() {
 }
 abertura({
   lenis,
-  aoRevelar: (imediato) => { hero.tocar(imediato); video?.tocar(); },
+  aoRevelar: (imediato) => { hero.tocar(imediato); },
   aoFim: () => (window.requestIdleCallback ? requestIdleCallback(montarSecoes, { timeout: 600 }) : setTimeout(montarSecoes, 60)),
 });

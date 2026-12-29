@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pet House Chapecó · Clínica veterinária 24 horas e pet shop</title>
-  <meta name="description" content="Clínica veterinária aberta 24 horas em Chapecó, com banho e tosa, hotel, day care e pet shop. R. Sete de Setembro, 439 D. (49) 3329-7002.">
+  <title>Pet House · Clínica veterinária e pet shop em Chapecó</title>
+  <meta name="description" content="Clínica veterinária, pet shop, banho e tosa, hotel e day care no Presidente Médici, em Chapecó. Aberto 24 horas. Ligue: {{telefone_exibido}}.">
+  <link rel="canonical" href="{{site}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="{{nome}}">
+  <meta property="og:title" content="Pet House · Clínica veterinária e pet shop em Chapecó">
+  <meta property="og:description" content="Clínica veterinária, pet shop, banho e tosa, hotel e day care no Presidente Médici. Aberto 24 horas.">
+  <meta property="og:url" content="{{site}}/">
+  <meta property="og:image" content="{{site}}/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/marca.svg" type="image/svg+xml">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":["VeterinaryCare","PetStore"],"name":"Pet House Chapecó","telephone":"+55 49 3329-7002","address":{"@type":"PostalAddress","streetAddress":"R. Sete de Setembro, 439 D, Presidente Médici","addressLocality":"Chapecó","addressRegion":"SC","postalCode":"89801-140","addressCountry":"BR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}}
+  {"@context":"https://schema.org","@type":["VeterinaryCare","PetStore"],"name":"{{nome}}","telephone":"{{telefone}}","address":{"@type":"PostalAddress","streetAddress":"R. Sete de Setembro, 439 D, Presidente Médici","addressLocality":"Chapecó","addressRegion":"SC","postalCode":"89801-140","addressCountry":"BR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}}
   </script>
-  <!-- primeira pintura: a abertura já no fundo do hero, com o tema da URL (?tema=folha) aplicado antes de pintar.
-       A folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. A abertura e as entradas só
-       existem com o JS no ar (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <!-- Primeira pintura: a abertura e o botão de contato. A abertura e as entradas só existem com o JS no ar (classe .js); se
+       ele não subir em 4 s, a trava cai e a página aparece inteira. ?tema=tomate|folha|uva mostra outras cores. -->
   <script>
     (function () {
       var d = document.documentElement, q = new URLSearchParams(location.search);
-      var temas = { cobalto: 1, folha: 1, uva: 1 };
       var tema = q.get('tema');
-      if (tema && temas[tema]) d.classList.add('tema-' + tema);
-      d.style.background = '#ffffff';
+      if (/^(tomate|folha|uva)$/.test(tema)) d.classList.add('tema-' + tema);
       d.classList.add('js');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
       if (q.has('pronto')) d.classList.add('pronto');
@@ -27,23 +35,28 @@
     })();
   </script>
   <style>
-    body { margin: 0; }
+    body { margin: 0; background: #fff; }
     .js .abertura { position: fixed; inset: 0; z-index: 300; }
+    .contato-fixo { position: fixed; z-index: 400; }
   </style>
+  <link rel="preload" href="/fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/styles/site.css">
 </head>
 <body>
   <a class="pular" href="#sobre">Pular para o conteúdo</a>
   <!-- @secao abertura -->
+  <!-- @secao contato-fixo -->
   <!-- @secao barra -->
 
   <main>
     <!-- @secao hero -->
     <!-- @secao sobre -->
-    <!-- @secao pacientes -->
+    <!-- @secao galeria -->
     <!-- @secao servicos -->
-    <!-- @secao depoimentos -->
+    <!-- @secao google -->
+    <!-- @secao agendar -->
     <!-- @secao faq -->
+    <!-- @secao chegar -->
   </main>
   <!-- @secao rodape -->
 

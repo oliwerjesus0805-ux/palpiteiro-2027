@@ -2,7 +2,7 @@
 .abertura { display: none; }
 .js .abertura { display: block; position: fixed; inset: 0; z-index: 300; pointer-events: none; }
 .abertura__fundo { position: absolute; inset: 0; display: grid; place-items: center; background: var(--fundo-hero); }
-.abertura__logo { width: min(44vw, 520px); height: auto; color: var(--tinta); }
+.abertura__logo { width: min(48vw, 620px); height: auto; color: var(--tinta); }
 .abertura__logo path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 /* a faixa é uma pílula gigante da tinta que atravessa a tela na diagonal só com transform (fica na GPU; nada se
    redesenha no caminho) */

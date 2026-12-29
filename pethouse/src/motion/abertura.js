@@ -1,4 +1,4 @@
-// Abertura: o traço escreve "pethouse" (um risco por vez, como caneta), o logo assenta com um pulo curto e uma faixa
+// Abertura: o traço escreve "Pet House" (um risco por vez, como caneta), o logo assenta com um pulo curto e uma faixa
 // da tinta (uma pílula gigante) atravessa a tela na diagonal, de baixo à esquerda para cima à direita, em velocidade
 // constante, e sai inteira. Quando a faixa cobre a tela toda, o fundo da abertura sai; o rabo da faixa descobre o hero
 // já no lugar. Só transform na faixa: nada de traço gigante redesenhado a cada quadro.
@@ -86,8 +86,8 @@ export function abertura({ lenis, aoRevelar, aoFim }) {
   function tira() { eventos.forEach((e) => removeEventListener(e, acelera)); }
   eventos.forEach((e) => addEventListener(e, acelera, { passive: true }));
 
-  // espera as fontes e a ilustração do hero (com teto de 2,5 s) antes de começar
-  const poster = document.querySelector('.hero__poster');
+  // espera as fontes e o desenho do hero (com teto de 2,5 s) antes de começar
+  const poster = document.querySelector('.bicho__corpo');
   const pronto = Promise.all([document.fonts.ready, poster?.decode?.().catch(() => {}) ?? Promise.resolve()]);
   Promise.race([pronto, new Promise((r) => setTimeout(r, 2500))]).then(() => requestAnimationFrame(() => tl.play()));
 }

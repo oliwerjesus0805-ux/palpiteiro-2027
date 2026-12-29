@@ -1,16 +1,14 @@
-<!-- Dúvidas: as perguntas são balões de conversa. Abrir encolhe o balão da pergunta para a metade, com contorno, e a
-     resposta sai como balão da clínica, à direita, com o avatar dela (motion/faq.js). O cachorro de cone dorme ao lado. -->
+<!-- Dúvidas em conversa (motion/faq.js). O gato dorme ao lado. -->
 <section class="faq" id="duvidas" aria-labelledby="faq-titulo">
   <div class="faq__esq">
     <header class="cabeca cabeca--esq">
-      <p class="rotulo cabeca__rotulo">Perguntas frequentes</p>
-      <div class="titulo-duplo" data-titulo-duplo>
-        <h2 class="titulo-duplo__preto display" id="faq-titulo">Antes de<br>sair de casa</h2>
-        <p class="titulo-duplo__tinta display" aria-hidden="true">Antes de<br>sair de casa</p>
-      </div>
-    </header>
+    <div class="titulo-duplo" data-titulo-duplo>
+      <h2 class="titulo-duplo__preto display" id="faq-titulo">Dúvidas antes<br>de sair de casa</h2>
+      <p class="titulo-duplo__tinta display" aria-hidden="true">Dúvidas antes<br>de sair de casa</p>
+    </div>
+  </header>
     <figure class="faq__soneca">
-      <img src="/img/dormindo.webp" width="900" height="618" loading="lazy" alt="Cachorro dormindo de cone numa almofada, com a pata enfaixada">
+      <img src="/img/soneca.webp" width="900" height="618" loading="lazy" decoding="async" alt="Desenho de um gato rajado cochilando numa manta">
       <svg class="faq__zzz" viewBox="0 0 120 120" aria-hidden="true">
         <path class="zzz zzz--1" d="M14 86 H34 L14 106 H34"/>
         <path class="zzz zzz--2" d="M44 56 H70 L44 82 H70"/>
@@ -18,43 +16,46 @@
       </svg>
     </figure>
   </div>
-
   <ul class="faq__lista" data-faq>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r1" id="p1">Está aberto agora?</button>
-      <div class="pergunta__resposta" id="r1" role="region" aria-labelledby="p1"><p>Está. A clínica funciona 24 horas, todos os dias da semana. Em feriado, ligue antes para confirmar.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r1" id="p1">Vocês abrem 24 horas?</button></h3>
+      <div class="pergunta__resposta" id="r1" role="region" aria-labelledby="p1"><p>A Pet House fica aberta 24 horas, todos os dias. Hotel, banho e tosa e loja podem ter horário próprio, e feriado pode mudar. Ligue antes para confirmar.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r2" id="p2">Meu bicho passou mal de madrugada. O que eu faço?</button>
-      <div class="pergunta__resposta" id="r2" role="region" aria-labelledby="p2"><p>Ligue para (49) 3329-7002 e venha. Avisando no caminho, a equipe já espera vocês.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r2" id="p2">É urgência. O que eu faço?</button></h3>
+      <div class="pergunta__resposta" id="r2" role="region" aria-labelledby="p2"><p>Ligue para <a href="tel:{{telefone}}">{{telefone_exibido}}</a> agora e avise que está a caminho. Não use o formulário.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r3" id="p3">Precisa marcar horário?</button>
-      <div class="pergunta__resposta" id="r3" role="region" aria-labelledby="p3"><p>É recomendado, principalmente para consulta e para banho e tosa. Emergência não espera agenda.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r3" id="p3">Como marco um horário?</button></h3>
+      <div class="pergunta__resposta" id="r3" role="region" aria-labelledby="p3"><p>Preencha o <a href="#agendar">pedido de horário</a> ou fale {{contato_meio}}. A clínica confirma o dia e o turno. É recomendado marcar.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r4" id="p4">Como funciona o day care?</button>
-      <div class="pergunta__resposta" id="r4" role="region" aria-labelledby="p4"><p>Seu pet passa o dia aqui e volta para casa com você. Ligue para saber os dias e como é a primeira visita.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r4" id="p4">Como funciona o hotel?</button></h3>
+      <div class="pergunta__resposta" id="r4" role="region" aria-labelledby="p4"><p>Ligue com as datas de entrada e saída. A equipe confirma a vaga e as condições para o seu pet.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r5" id="p5">Vocês têm hotel?</button>
-      <div class="pergunta__resposta" id="r5" role="region" aria-labelledby="p5"><p>Temos. Ligue com as datas da viagem para confirmar a vaga e o que trazer de casa.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r5" id="p5">E o day care?</button></h3>
+      <div class="pergunta__resposta" id="r5" role="region" aria-labelledby="p5"><p>Seu pet passa o dia na Pet House e volta para casa com você. Combine os dias com a equipe.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r6" id="p6">Dá para comprar ração aí também?</button>
-      <div class="pergunta__resposta" id="r6" role="region" aria-labelledby="p6"><p>Dá. A loja fica na mesma casa, com rações e acessórios de várias marcas.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r6" id="p6">Como sei o valor?</button></h3>
+      <div class="pergunta__resposta" id="r6" role="region" aria-labelledby="p6"><p>Peça {{contato_meio}}. O valor depende do serviço e do pet, e a clínica informa antes de você marcar.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r7" id="p7">Quanto custa?</button>
-      <div class="pergunta__resposta" id="r7" role="region" aria-labelledby="p7"><p>Depende do serviço e do porte do bicho. Ligue e a gente passa o valor antes de você sair de casa.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r7" id="p7">E se eu precisar cancelar ou faltar?</button></h3>
+      <div class="pergunta__resposta" id="r7" role="region" aria-labelledby="p7"><p>Cancelamento: {{regra_cancelamento}}. Falta: {{regra_falta}}.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r8" id="p8">A entrada é acessível?</button>
-      <div class="pergunta__resposta" id="r8" role="region" aria-labelledby="p8"><p>É. A entrada, o banheiro e o estacionamento têm acesso para cadeira de rodas.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r8" id="p8">Quais formas de pagamento vocês aceitam?</button></h3>
+      <div class="pergunta__resposta" id="r8" role="region" aria-labelledby="p8"><p>{{pagamento}}</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
     <li class="pergunta">
-      <button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r9" id="p9">Onde fica?</button>
-      <div class="pergunta__resposta" id="r9" role="region" aria-labelledby="p9"><p>Na R. Sete de Setembro, 439 D, no bairro Presidente Médici, em Chapecó.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M21 21 V51 M21 32 Q21 20 32.5 20 Q44 20 44 32 Q44 44 32.5 44 Q21 44 21 32"/></svg></span></div>
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r9" id="p9">Dá para entrar de cadeira de rodas?</button></h3>
+      <div class="pergunta__resposta" id="r9" role="region" aria-labelledby="p9"><p>Sim. A entrada, o banheiro e o estacionamento são acessíveis.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
+    </li>
+    <li class="pergunta">
+      <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="r10" id="p10">O que eu levo?</button></h3>
+      <div class="pergunta__resposta" id="r10" role="region" aria-labelledby="p10"><p>Para o atendimento veterinário, ajuda trazer a carteira de vacinação e os exames e receitas que você já tiver. Para hotel e day care: {{o_que_levar_hotel}}.</p><span class="avatar-marca" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 49 V16 H33 Q45 16 45 26 Q45 36 33 36 H22"/></svg></span></div>
     </li>
   </ul>
 </section>

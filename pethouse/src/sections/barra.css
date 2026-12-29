@@ -10,8 +10,8 @@
 .barra__esq { display: flex; gap: 8px; }
 .barra__link {
   position: relative; isolation: isolate; overflow: hidden;
-  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px;
-  background: var(--papel-2); font-size: 15px; font-weight: 500; letter-spacing: -0.005em;
+  display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--papel-2); font-size: 16px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
   transition: color 0.18s var(--sai), transform 0.2s var(--sai);
 }
 .barra__link:active { transform: scale(0.96); }
@@ -20,25 +20,27 @@
   /* rabisco de marcador: o zigue-zague estica com a pílula, mas a grossura é em px de verdade (non-scaling-stroke);
      começa fino e engrossa enquanto rabisca, até cobrir a pílula */
   fill: none; stroke: var(--tinta); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
-  stroke-width: 2px; stroke-dasharray: 1; stroke-dashoffset: 1;
+  stroke-width: 2px; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
   transition: stroke-dashoffset 0.5s cubic-bezier(0.45, 0, 0.55, 1), stroke-width 0.5s cubic-bezier(0.5, 0, 0.75, 0);
 }
 @media (hover: hover) {
   /* o texto clareia só quando o rabisco já cobriu quase tudo */
   html:not(.is-scrolling) .barra__link:hover { color: var(--sobre-tinta); transition: color 0.2s var(--sai) 0.24s, transform 0.2s var(--sai); }
-  html:not(.is-scrolling) .barra__link:hover .barra__risco path { stroke-dashoffset: 0; stroke-width: 30px; }
+  html:not(.is-scrolling) .barra__link:hover .barra__risco path { stroke-dashoffset: 0; stroke-width: 30px; opacity: 1; }
 }
 .barra__link:focus-visible { color: var(--sobre-tinta); }
-.barra__link:focus-visible .barra__risco path { stroke-dashoffset: 0; stroke-width: 30px; }
+.barra__link:focus-visible .barra__risco path { stroke-dashoffset: 0; stroke-width: 30px; opacity: 1; }
 
-.barra__logo { display: block; padding: 6px; border-radius: 10px; color: var(--tinta); transition: color 0.35s var(--sai), transform 0.25s var(--sai); }
-.barra__logo .logo { height: 34px; width: auto; }
+.barra__logo { display: block; padding: 11px 14px; border-radius: 999px; background: var(--fundo); color: var(--tinta); transition: color 0.35s var(--sai), background-color 0.35s var(--sai), transform 0.25s var(--sai); }
+.barra__logo .logo { height: 26px; width: auto; }
 .barra__logo:active { transform: scale(0.95); }
 @media (hover: hover) { html:not(.is-scrolling) .barra__logo:hover { transform: rotate(-3deg) scale(1.04); } }
 
-.barra__dir { justify-self: end; display: flex; align-items: center; gap: 22px; }
-.barra__horario { font-size: 13px; line-height: 1.25; font-weight: 500; transition: color 0.35s var(--sai); }
-.barra.is-sobre-tinta .barra__logo, .barra.is-sobre-tinta .barra__horario { color: var(--sobre-tinta); }
+/* a folga à direita é o lugar do contato fixo */
+.barra__dir { justify-self: end; display: flex; align-items: center; gap: 22px; padding-right: 140px; }
+.barra__link--celular { display: none; }
+.barra__horario { padding: 5px 12px; border-radius: 12px; background: var(--fundo); font-size: 14px; line-height: 1.25; font-weight: 500; transition: color 0.35s var(--sai); }
+.barra.is-sobre-tinta .barra__logo, .barra.is-sobre-tinta .barra__horario { color: var(--sobre-tinta); background: var(--tinta); }
 
 /* o logo é um traço só (o mesmo da abertura e do rodapé) */
 .logo { overflow: visible; }
@@ -49,9 +51,9 @@
 .botao {
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 12px;
-  height: 42px; padding: 0 5px 0 18px; border-radius: 999px;
+  height: 46px; padding: 0 6px 0 20px; border-radius: 999px;
   background: var(--preto); color: var(--papel);
-  font-size: 15px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
+  font-size: 16px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
 }
 .botao__texto, .botao__seta { position: relative; transition: translate 0.3s var(--sai); }
 .botao__fundo {
@@ -81,10 +83,36 @@
 .botao--grande .botao__seta, .botao--grande .botao__fundo { width: 40px; height: 40px; }
 .botao--grande .botao__fundo { right: 6px; margin-top: -20px; }
 
+.botao__texto { white-space: nowrap; }
+
+/* Contato sempre à vista */
+.contato-fixo {
+  position: fixed; z-index: 400; top: 16px; right: var(--borda); display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-width: 128px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--preto); color: var(--papel);
+  font-size: 16px; font-weight: 600; transition: background-color 0.25s var(--sai), scale 0.2s var(--sai);
+}
+.contato-fixo svg { width: 20px; height: 20px; }
+.contato-fixo path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.contato-fixo:active { scale: 0.97; }
+@media (hover: hover) { .contato-fixo:hover { background: var(--tinta-escura); } }
+.contato-fixo:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 999px; }
+
+/* ações secundárias */
+.link-forte { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--tinta); }
+.botao-simples {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 999px;
+  border: 2px solid var(--preto); background: var(--papel); color: var(--preto); font-size: 16px; font-weight: 600;
+  transition: background-color 0.25s var(--sai), color 0.25s var(--sai);
+}
+@media (hover: hover) { html:not(.is-scrolling) .botao-simples:hover { background: var(--preto); color: var(--papel); } }
+
+@media (max-width: 1100px) { .barra__horario { display: none; } .barra__esq { gap: 4px; } .barra__link { padding: 0 12px; font-size: 14px; } .barra__logo .logo { height: 22px; } .barra__logo { padding: 11px 8px; } }
 @media (max-width: 760px) {
-  .barra { padding: 12px 14px; grid-template-columns: auto 1fr auto; }
-  .barra__esq, .barra__horario { display: none; }
+  .barra { padding: 10px 14px 10px 4px; grid-template-columns: auto 1fr auto; }
+  .barra__esq { display: none; }
   .barra__logo { grid-column: 1; }
-  .barra__logo .logo { height: 28px; }
-  .barra__dir { grid-column: 3; }
+  .barra__logo .logo { height: 24px; }
+  .barra__dir { grid-column: 3; padding-right: 0; }
+  .barra__link--celular { display: inline-flex; }
+  .contato-fixo { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 14px; right: 14px; height: 54px; font-size: 17px; }
 }

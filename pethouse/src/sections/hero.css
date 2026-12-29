@@ -1,5 +1,5 @@
 /* Hero: cena de uma tela (--u acompanha a tela pela largura e pela altura, para o conjunto caber sempre). Título em
-   duas linhas no alto, pílulas pretas tortas por cima das letras, a ilustração andando embaixo, com os pés na dobra, e
+   duas linhas no alto, pílulas pretas tortas por cima das letras, os bichos andando embaixo, com os pés na dobra, e
    dois laços grossos da tinta saindo pelas bordas. O fundo do hero passa da dobra (--sobra): é ali que a fita do
    slogan entra, fora da primeira tela. */
 :root { --u: min(100vw / 1440, 100svh / 900); --sobra: calc(150 * var(--u)); }
@@ -19,25 +19,32 @@
 .hero__pilulas { position: absolute; inset: 0; pointer-events: none; }
 .hero__pilula { position: absolute; }
 .hero__pilula--1 { left: -6%; top: 47%; }
-.hero__pilula--2 { left: 52%; top: -7%; }
-.hero__pilula--3 { right: -9%; bottom: -6%; }
+.hero__pilula--2 { left: 56%; top: -8%; }
+.hero__pilula--3 { right: -1%; bottom: 6%; }
 
-.hero__cena { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%; margin: calc(16 * var(--u)) 0 var(--sobra); mix-blend-mode: multiply; }
-.hero__poster, .hero__video {
-  position: absolute; left: 0; right: 0; bottom: calc(-10 * var(--u)); top: 0;
-  width: 100%; height: calc(100% + 10 * var(--u));
-  object-fit: contain; object-position: 50% 100%;
+.hero__info { position: relative; z-index: 2; display: grid; justify-items: center; gap: calc(20 * var(--u)); margin-top: calc(34 * var(--u)); padding-inline: 20px; text-align: center; }
+.hero__frase { max-width: 40em; font-size: max(16px, calc(20 * var(--u))); line-height: 1.4; }
+.hero__onde { display: block; font-weight: 650; }
+.hero__onde b { font-weight: inherit; }
+.hero__acoes { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px; }
+
+/* Os bichos andam para a direita no mesmo chão. Cada um é corpo + rabo em camadas do mesmo tamanho; o rabo gira na raiz. */
+.hero__cena {
+  position: relative; z-index: 1; flex: none; display: flex; align-items: flex-end; justify-content: center;
+  gap: calc(6 * var(--u)); width: 100%; margin-top: auto; padding-bottom: calc(var(--sobra) + 14 * var(--u));
 }
-.hero__video { opacity: 0; }
-.hero.is-video .hero__video { opacity: 1; }
-.hero.is-video .hero__poster { visibility: hidden; }
-/* com WebGL (gl/traco.js) o desenho sai do canvas, já sem o papel e na tinta do tema; o vídeo segue tocando quase
-   transparente (o Safari pausa vídeo que não aparece) */
-.hero__canvas { position: absolute; left: 0; top: 0; max-width: none; opacity: 0; pointer-events: none; }
-.hero.is-gl .hero__cena { mix-blend-mode: normal; }
-.hero.is-gl .hero__canvas { opacity: 1; }
-.hero.is-gl .hero__poster { visibility: hidden; }
-.hero.is-gl .hero__video { opacity: 0.001; }
+.bicho { position: relative; height: calc(350 * var(--u)); }
+.bicho--cao { aspect-ratio: 904 / 512; --rx: 26%; --ry: 41%; }
+.bicho--gato { aspect-ratio: 664 / 512; --rx: 20%; --ry: 49%; }
+.bicho__anda { position: absolute; inset: 0; transform-origin: 50% 100%; animation: anda 1.7s ease-in-out infinite; }
+.bicho--gato .bicho__anda { animation-duration: 1.45s; animation-delay: -0.6s; }
+.bicho img { position: absolute; inset: 0; width: 100%; height: 100%; filter: hue-rotate(var(--giro-tinta)); }
+.bicho__rabo { transform-origin: var(--rx) var(--ry); animation: abana 0.62s ease-in-out infinite; }
+.bicho--gato .bicho__rabo { animation: abana 2.4s ease-in-out infinite; }
+.bicho__chao { position: absolute; left: -3%; bottom: calc(-7 * var(--u)); width: 106%; height: calc(14 * var(--u)); overflow: visible; }
+.bicho__chao path { fill: none; stroke: var(--preto); stroke-width: calc(9 * var(--u)); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@keyframes anda { 0%, 100% { transform: translateY(0) rotate(-0.5deg); } 50% { transform: translateY(-1.4%) rotate(0.6deg); } }
+@keyframes abana { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
 
 .hero__laco { position: absolute; z-index: 0; overflow: visible; pointer-events: none; }
 .hero__laco path { fill: none; stroke: var(--tinta); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
@@ -60,19 +67,34 @@
   letter-spacing: 0.01em; fill: var(--sobre-tinta);
 }
 
+/* tablet em pé: a cena cresce pela largura e a altura acompanha o conteúdo */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  :root { --u: calc(100vw / 1040); }
+  .hero { height: auto; padding-top: calc(130 * var(--u)); }
+  .hero__cena { margin-top: calc(90 * var(--u)); }
+  .bicho { height: calc(318 * var(--u)); }
+  .hero__pilula--1 { left: -7%; }
+}
+
 @media (max-width: 760px) {
-  :root { --u: min(100vw / 390, 100svh / 760); --sobra: calc(90 * var(--u)); }
-  .hero { padding-top: calc(118 * var(--u)); }
-  .hero__titulo { font-size: calc(68 * var(--u)); }
-  .hero__pilula { font-size: calc(13 * var(--u)); }
-  .hero__pilula--1 { left: -4%; top: auto; bottom: -26%; }
-  .hero__pilula--2 { left: 44%; top: -14%; }
-  .hero__pilula--3 { right: -4%; bottom: -52%; }
-  .hero__cena { margin-top: calc(56 * var(--u)); }
-  .hero__poster { object-fit: cover; object-position: 50% 100%; }
+  :root { --u: calc(100vw / 390); --sobra: calc(90 * var(--u)); }
+  .hero { height: auto; min-height: calc(100svh + var(--sobra)); padding-top: calc(92 * var(--u)); }
+  .hero__titulo { font-size: calc(66 * var(--u)); }
+  .hero__pilula { font-size: 14px; }
+  .hero__pilula--1 { left: 0; top: auto; bottom: -17%; }
+  .hero__pilula--2 { left: 60%; top: -14%; }
+  .hero__pilula--3 { right: 0; bottom: -13%; }
+  .hero__info { margin-top: calc(34 * var(--u)); gap: 12px; }
+  .hero__onde b { display: block; }
+  .hero__acoes { display: none; } /* no celular, ligar e pedir horário já estão fixos no pé e no topo */
+  .hero__frase { font-size: 16px; }
+  /* o cachorro embaixo e o gato num degrau acima: os dois inteiros na tela estreita */
+  .hero__cena { flex-direction: column-reverse; align-items: flex-start; gap: calc(18 * var(--u)); margin-top: calc(20 * var(--u)); padding-bottom: calc(var(--sobra) + 30 * var(--u)); }
+  .bicho--cao { height: calc(166 * var(--u)); margin-left: calc(14 * var(--u)); }
+  .bicho--gato { height: calc(128 * var(--u)); align-self: flex-end; margin-right: calc(16 * var(--u)); }
   .hero__laco path { stroke-width: 36; }
-  .hero__laco--esq { left: calc(-70 * var(--u)); top: calc(250 * var(--u)); width: calc(110 * var(--u)); }
-  .hero__laco--dir { right: calc(-80 * var(--u)); top: calc(80 * var(--u)); width: calc(120 * var(--u)); }
+  .hero__laco--esq { left: calc(-78 * var(--u)); top: calc(420 * var(--u)); width: calc(110 * var(--u)); }
+  .hero__laco--dir { right: calc(-86 * var(--u)); top: calc(80 * var(--u)); width: calc(110 * var(--u)); }
   .fita { height: calc(300 * 100vw / 900); margin-bottom: calc(-40 * 100vw / 900); }
   .fita__svg { width: 160%; margin-left: -30%; }
 }

@@ -10,7 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 // com o caminho (trocoide), com a entrada e a saída suavizadas. Sai como uma polilinha de passos de ~4 px (com a junção
 // redonda, lisa a qualquer zoom) e o comprimento acumulado de cada ponto vem de graça.
 const suaviza = (u) => u * u * (3 - 2 * u);
-const VOLTAS = [0, 3]; // trechos com volta no desktop (clínica→consulta, day care→hotel)
+const VOLTAS = [0, 2]; // trechos com volta no desktop (clínica→banho, day care→hotel)
 function trecho(a, ta, b, tb, volta) {
   const comp = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.4 + (volta ? volta.r * 7 : 0);
   const n = Math.max(12, Math.ceil(comp / 4));

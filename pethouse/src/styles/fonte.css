@@ -1,0 +1,6 @@
+/* Bricolage Grotesque (OFL, a licença está ao lado do arquivo), recortada para o português e para os pesos e larguras
+   que o site usa. O <head> de cada página já manda baixar. */
+@font-face {
+  font-family: 'Bricolage Grotesque Variable'; font-style: normal; font-display: swap; font-weight: 400 800; font-stretch: 75% 100%;
+  src: url('/fontes/bricolage.woff2') format('woff2');
+}

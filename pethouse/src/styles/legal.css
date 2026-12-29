@@ -1,0 +1,15 @@
+/* Páginas de texto: privacidade, termos e 404 */
+.legal { max-width: 820px; margin: 0 auto; padding: 0 var(--borda); }
+.legal__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.legal__corpo { padding-block: 48px 72px; }
+.legal__corpo h1 { font-size: clamp(48px, 9vw, 92px); color: var(--tinta); }
+.legal__corpo h2 { margin: 44px 0 10px; font-size: 24px; line-height: 1.2; font-weight: 700; }
+.legal__corpo p, .legal__corpo li { max-width: 66ch; overflow-wrap: break-word; }
+.legal__corpo p + p { margin-top: 12px; }
+.legal__corpo ul { display: grid; gap: 10px; padding-left: 1.2em; list-style: disc; margin-bottom: 12px; }
+.legal__corpo a:not(.botao-simples), .legal__pe a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.legal__data { margin-top: 14px; color: var(--texto-2); }
+.legal__pe { display: grid; gap: 10px; padding-block: 28px 40px; font-size: 16px; border-top: 2px solid var(--preto); }
+.legal__pe a { display: inline-block; padding-block: 10px; }
+.perdido p { margin-top: 18px; }
+.perdido .bicho { width: min(92%, 420px); height: auto; margin-top: 40px; }

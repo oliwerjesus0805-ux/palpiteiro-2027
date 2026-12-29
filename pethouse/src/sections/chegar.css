@@ -1,0 +1,29 @@
+/* Como chegar: a placa de número da casa pendurada no prego */
+.chegar {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: calc(80 * var(--su)); align-items: center;
+  max-width: 1280px; margin: 0 auto; padding: 0 var(--borda) calc(150 * var(--su));
+}
+.chegar .cabeca { padding: 0; margin: 0; }
+.chegar__texto { display: grid; justify-items: start; gap: 24px; }
+.chegar__endereco { font-style: normal; font-size: clamp(20px, calc(24 * var(--su)), 24px); font-weight: 600; line-height: 1.4; }
+.chegar__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.chegar__placa { justify-self: center; width: min(100%, 560px); transform-origin: 50% 3%; animation: balanca-placa 5s ease-in-out infinite; }
+.chegar__fio { display: block; width: 62%; margin: 0 auto -6px; overflow: visible; }
+.chegar__fio path { fill: none; stroke: var(--preto); stroke-width: 2.4; stroke-linejoin: round; }
+.chegar__fio circle { fill: var(--preto); }
+.placa {
+  position: relative; display: grid; justify-items: center; gap: 0.3em; padding: 12% 6% 9%; border-radius: 26px; text-align: center;
+  background: var(--tinta); color: var(--sobre-tinta);
+}
+.placa::after { content: ''; position: absolute; inset: 10px; border: 5px solid var(--sobre-tinta); border-radius: 18px; }
+.placa__rua { font-size: clamp(24px, calc(44 * var(--su)), 44px); }
+.placa__numero { font-size: clamp(104px, calc(210 * var(--su)), 210px); line-height: 0.8; white-space: nowrap; }
+@keyframes balanca-placa { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@media (max-width: 860px) { .chegar { grid-template-columns: minmax(0, 1fr); gap: 48px; } .chegar__placa { width: min(88%, 460px); } }
+@media (max-width: 760px) {
+  .chegar { padding-bottom: calc(100 * var(--su)); }
+  .placa { border-radius: 20px; }
+  .placa::after { inset: 7px; border-width: 3px; border-radius: 14px; }
+  .placa__rua { font-size: 7.6vw; }
+  .placa__numero { font-size: 33vw; }
+ }
