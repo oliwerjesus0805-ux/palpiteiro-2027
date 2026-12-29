@@ -1,0 +1,87 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+html {
+  --su: min(1px, 100vw / 1280);
+  -webkit-text-size-adjust: 100%; scrollbar-width: none; -webkit-tap-highlight-color: transparent;
+  background: var(--fundo);
+}
+html::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) { html { --su: min(1px, 100vw / 390); } }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--f);
+  font-size: 17px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 8px; }
+
+/* título em caixa alta: a Bricolage estreita (75) e no peso máximo */
+.display {
+  font-family: var(--f);
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+/* rótulo pequeno de seção ("UM POUCO SOBRE A GENTE") */
+.rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+/* pílula preta inclinada, a que salta por cima dos títulos */
+.pilula {
+  display: inline-block;
+  padding: 0.5em 1.05em 0.56em;
+  border-radius: 999px;
+  background: var(--preto);
+  color: var(--papel);
+  font-size: calc(19 * var(--u, 1px));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  rotate: var(--giro, 0deg);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.06);
+}
+.pilula__mascara { display: block; overflow: hidden; padding: 0.06em 0 0.1em; margin: -0.06em 0 -0.1em; }
+.pilula__texto { display: block; }
+
+/* link para pular a navegação (aparece só no foco do teclado) */
+.pular {
+  position: fixed; left: 12px; top: 12px; z-index: 200; padding: 10px 16px; border-radius: 999px;
+  background: var(--preto); color: var(--papel); font-size: 14px; transform: translateY(-160%);
+  transition: transform 0.25s var(--sai);
+}
+.pular:focus-visible { transform: none; }
+
+/* barra de rolagem própria (motion/scrollbar.js) */
+.sbar { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 150; pointer-events: none; }
+.sbar__thumb {
+  position: absolute; right: 0; width: 3px; border-radius: 3px; background: rgb(16 16 22 / 0.42);
+  opacity: 0; transition: opacity 0.5s, width 0.25s var(--sai); pointer-events: auto; cursor: grab;
+}
+.sbar.is-on .sbar__thumb { opacity: 1; }
+.sbar.is-none { display: none; }
+.sbar.is-drag .sbar__thumb { cursor: grabbing; }
+@media (hover: hover) { .sbar__thumb:hover, .sbar.is-drag .sbar__thumb { width: 6px; opacity: 1; } }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,42 @@
+<section class="hero" id="topo" aria-labelledby="hero-titulo">
+  <div class="hero__topo">
+    <h1 class="hero__titulo display" id="hero-titulo">
+      <span class="hero__mascara"><span class="hero__linha">Casa de bicho</span></span>
+      <span class="hero__mascara"><span class="hero__linha">não fecha</span></span>
+    </h1>
+    <ul class="hero__pilulas">
+      <li class="pilula hero__pilula hero__pilula--1" style="--giro:-6deg"><span class="pilula__mascara"><span class="pilula__texto">Clínica 24 horas</span></span></li>
+      <li class="pilula hero__pilula hero__pilula--2" style="--giro:3deg"><span class="pilula__mascara"><span class="pilula__texto">Hotel e day care</span></span></li>
+      <li class="pilula hero__pilula hero__pilula--3" style="--giro:-4deg"><span class="pilula__mascara"><span class="pilula__texto">Banho e tosa</span></span></li>
+    </ul>
+  </div>
+
+  <div class="hero__cena">
+    <img class="hero__poster" src="/img/hero-base.webp" width="1280" height="720" fetchpriority="high"
+      alt="Uma veterinária e um tutor andando com placas que formam o nome pet house, com um salsicha e um gato frajola">
+    <video class="hero__video" muted playsinline loop preload="auto" aria-hidden="true" data-src="./video/hero.mp4"></video>
+    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <svg class="hero__laco hero__laco--esq" viewBox="0 0 300 760" aria-hidden="true">
+    <path d="M-70 40 C 70 70, 230 190, 226 360 C 222 520, 70 590, 34 500 C -4 404, 138 352, 214 444 C 290 536, 190 690, -70 740"/>
+  </svg>
+  <svg class="hero__laco hero__laco--dir" viewBox="0 0 300 640" aria-hidden="true">
+    <path d="M370 30 C 210 28, 72 120, 82 262 C 92 400, 262 418, 272 312 C 282 214, 132 196, 120 308 C 108 432, 236 548, 370 586"/>
+  </svg>
+</section>
+
+<div class="fita" aria-hidden="true">
+  <svg class="fita__svg" viewBox="0 0 1440 300">
+    <defs>
+      <path id="fita-caminho" d="M-140 246 C 280 262, 860 170, 1580 40"/>
+      <mask id="fita-mascara" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="700">
+        <path class="fita__mascara" d="M-140 246 C 280 262, 860 170, 1580 40"/>
+      </mask>
+    </defs>
+    <path class="fita__faixa" d="M-140 246 C 280 262, 860 170, 1580 40"/>
+    <g class="fita__grupo" mask="url(#fita-mascara)">
+      <text class="fita__texto" dy="0.34em"><textPath href="#fita-caminho" startOffset="0"><tspan class="fita__unidade">Aberto de dia • Aberto de noite • Aberto de madrugada • </tspan>Aberto de dia • Aberto de noite • Aberto de madrugada • Aberto de dia • Aberto de noite • Aberto de madrugada • Aberto de dia • Aberto de noite • Aberto de madrugada • </textPath></text>
+    </g>
+  </svg>
+</div>

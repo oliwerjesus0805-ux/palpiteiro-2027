@@ -1,0 +1,28 @@
+/* Peças comuns às seções: cabeça (rótulo à esquerda, título grande), título duplo (o preto na frente e uma cópia da
+   tinta atrás, que escorrega 1–4 px na direção do mouse, como impressão fora de registro) e a pílula em escala de site. */
+.secao { padding-block: calc(140 * var(--su)); }
+.cabeca {
+  position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+  max-width: 1280px; margin: 0 auto calc(64 * var(--su)); padding-inline: var(--borda);
+}
+.cabeca__rotulo { padding-top: 0.6em; }
+.cabeca .titulo-duplo { grid-column: 2; text-align: center; }
+.cabeca--esq { grid-template-columns: 1fr; gap: 18px; }
+.cabeca--esq .titulo-duplo { grid-column: 1; text-align: left; }
+
+.titulo-duplo { position: relative; isolation: isolate; font-size: calc(62 * var(--su)); }
+.titulo-duplo__preto { position: relative; z-index: 1; color: var(--preto); font-size: inherit; }
+.titulo-duplo__tinta {
+  position: absolute; inset: 0; z-index: 0; color: var(--tinta); font-size: inherit;
+  transform: translate(2px, 2px); pointer-events: none; user-select: none;
+}
+
+.pilula--site { font-size: calc(16 * var(--su)); }
+@media (max-width: 760px) {
+  .secao { padding-block: calc(88 * var(--su)); }
+  .titulo-duplo { font-size: calc(40 * var(--su)); }
+  .cabeca { grid-template-columns: 1fr; gap: 14px; margin-bottom: calc(36 * var(--su)); }
+  .cabeca .titulo-duplo { grid-column: 1; text-align: left; }
+  .cabeca__rotulo { padding-top: 0; }
+  .pilula--site { font-size: calc(13 * var(--su)); }
+}

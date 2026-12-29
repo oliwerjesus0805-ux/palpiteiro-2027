@@ -1,0 +1,24 @@
+/* Sobre: palco preso (motion/acende.js). O parágrafo é a "cena": letra grande, estreita, centrada. */
+.sobre { position: relative; background: var(--fundo); }
+.sobre__palco {
+  position: relative; height: 100svh; display: grid; place-content: center; justify-items: center; gap: calc(36 * var(--su));
+  padding: calc(90 * var(--su)) var(--borda) calc(60 * var(--su));
+}
+.sobre__texto {
+  max-width: 21.5em; font-size: clamp(30px, calc(54 * var(--su)), 62px); font-stretch: 80%; font-weight: 700;
+  line-height: 1.04; letter-spacing: -0.012em; text-align: center; color: var(--texto); text-wrap: balance;
+}
+.js .sobre__texto .letra { color: var(--tinta-apagada); }
+.sobre__texto .palavra { display: inline-block; white-space: nowrap; }
+.sobre__texto .letra { display: inline-block; transform-origin: 50% 60%; }
+.sobre__pilulas { position: absolute; inset: 0; pointer-events: none; max-width: 1240px; margin: 0 auto; }
+.sobre__pilula { position: absolute; }
+.sobre__pilula--1 { left: 12%; top: calc(50% - 205px); }
+.sobre__pilula--2 { right: 11%; top: calc(50% - 190px); }
+.sobre__pilula--3 { left: 50%; bottom: calc(50% - 215px); margin-left: -110px; }
+@media (max-width: 760px) {
+  .sobre__texto { font-size: calc(30 * var(--su)); max-width: 13em; }
+  .sobre__pilula--1 { left: 4%; top: 22%; }
+  .sobre__pilula--2 { right: 4%; top: auto; bottom: 22%; }
+  .sobre__pilula--3 { left: 10%; bottom: 12%; margin-left: 0; }
+}

@@ -1,0 +1,15 @@
+/* Folha única do site, ligada no <head> do index.html (segura a primeira pintura até chegar). Nunca importada pelo
+   JS: no dev do Vite ela só entraria depois dos módulos e a página apareceria crua por um instante. */
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/barra.css';
+@import '../sections/abertura.css';
+@import '../sections/hero.css';
+@import '../sections/comum.css';
+@import '../sections/sobre.css';
+@import '../sections/pacientes.css';
+@import '../sections/servicos.css';
+@import '../sections/depoimentos.css';
+@import '../sections/faq.css';
+@import '../sections/rodape.css';

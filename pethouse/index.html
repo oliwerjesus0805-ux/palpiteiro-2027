@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pet House Chapecó · Clínica veterinária 24 horas e pet shop</title>
+  <meta name="description" content="Clínica veterinária aberta 24 horas em Chapecó, com banho e tosa, hotel, day care e pet shop. R. Sete de Setembro, 439 D. (49) 3329-7002.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":["VeterinaryCare","PetStore"],"name":"Pet House Chapecó","telephone":"+55 49 3329-7002","address":{"@type":"PostalAddress","streetAddress":"R. Sete de Setembro, 439 D, Presidente Médici","addressLocality":"Chapecó","addressRegion":"SC","postalCode":"89801-140","addressCountry":"BR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}}
+  </script>
+  <!-- primeira pintura: a abertura já no fundo do hero, com o tema da URL (?tema=folha) aplicado antes de pintar.
+       A folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. A abertura e as entradas só
+       existem com o JS no ar (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var temas = { cobalto: 1, folha: 1, uva: 1 };
+      var tema = q.get('tema');
+      if (tema && temas[tema]) d.classList.add('tema-' + tema);
+      d.style.background = '#ffffff';
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (q.has('pronto')) d.classList.add('pronto');
+      setTimeout(function () { if (!window.__siteVivo) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    body { margin: 0; }
+    .js .abertura { position: fixed; inset: 0; z-index: 300; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+  <!-- @secao abertura -->
+  <!-- @secao barra -->
+
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao sobre -->
+    <!-- @secao pacientes -->
+    <!-- @secao servicos -->
+    <!-- @secao depoimentos -->
+    <!-- @secao faq -->
+  </main>
+  <!-- @secao rodape -->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Serviços: o fio é um SVG por cima da seção inteira; o caminho sai do motion/fio.js, que o passa pelo centro de cada
+   ícone (entrando e saindo na vertical, para não cortar as palavras) e dá uma volta entre um serviço e outro. */
+.servicos { position: relative; background: var(--fundo); padding-block: calc(140 * var(--su)) calc(120 * var(--su)); }
+.servicos .cabeca { margin-bottom: 0; }
+.servicos__corpo { position: relative; max-width: 1280px; margin: 0 auto; height: calc(6 * 280px + 240px); }
+.fio { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fio__base, .fio__tinta { fill: none; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+.fio__base { stroke: var(--tinta-apagada); opacity: 0.45; }
+.fio__tinta { stroke: var(--tinta); }
+.fio__argola { fill: none; stroke: var(--tinta); stroke-width: 7; }
+.fio__osso { fill: var(--tinta); }
+.fio__plaquinha { opacity: 0; }
+
+.servicos__lista { position: absolute; inset: 0; }
+.servico {
+  position: absolute; left: var(--x); top: calc(var(--i) * 280px + 150px);
+  display: grid; justify-items: center; translate: -50% -50%;
+}
+.servico__nome {
+  display: flex; align-items: center; column-gap: 0.13em; white-space: nowrap; color: var(--tinta);
+  font-size: clamp(34px, calc(60 * var(--su)), 64px); line-height: 0.9;
+}
+.servico__palavra { display: block; padding-top: 0.06em; }
+.servico__icone { display: block; width: 1.16em; height: 1.16em; flex: none; }
+.js .servico__icone { width: 0; opacity: 0; }
+.icone { width: 100%; height: 100%; overflow: visible; }
+.servico__balao {
+  position: absolute; top: calc(100% + 12px); left: 58%; width: max-content; max-width: 250px;
+  padding: 11px 15px 12px; border: 1.5px solid var(--preto); border-radius: 14px; background: var(--papel);
+  font-size: 15px; line-height: 1.35; color: var(--texto);
+}
+.js .servico__balao { opacity: 0; }
+
+/* ícones: traço preto, tinta chapada, papel; cada um mexe sozinho em loop curto */
+.ic-linha { fill: none; stroke: var(--preto); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.ic-tinta { fill: var(--tinta); }
+.ic-papel { fill: var(--papel); }
+.ic-osso { fill: var(--papel); stroke: var(--preto); stroke-width: 2.6; stroke-linejoin: round; }
+.ic-ponto { fill: var(--preto); }
+.ic-bolha { fill: var(--papel); }
+.ic-varredura { stroke: var(--papel); stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+.ic-pulso { fill: none; stroke: var(--papel); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+@keyframes ic-pendulo { 0%, 100% { rotate: -14deg; } 50% { rotate: 12deg; } }
+@keyframes ic-embolo { 0%, 100% { translate: 0 -5px; } 50% { translate: 0 6px; } }
+@keyframes ic-liquido { 0%, 100% { scale: 1 1.15; } 50% { scale: 1 0.55; } }
+@keyframes ic-bolha { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 1; } 100% { translate: 0 -22px; opacity: 0; } }
+@keyframes ic-varre { 0% { translate: 0 0; } 100% { translate: 0 32px; } }
+@keyframes ic-balanca { 0%, 100% { rotate: -8deg; } 50% { rotate: 8deg; } }
+@keyframes ic-brilho { 0%, 60%, 100% { scale: 0.4; opacity: 0; } 75% { scale: 1.1; opacity: 1; } 90% { scale: 0.9; opacity: 1; } }
+@keyframes ic-bate { 0%, 40%, 100% { scale: 1; } 15% { scale: 1.12; } 28% { scale: 0.96; } }
+@keyframes ic-pulso { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: -1; } }
+.ic-pendulo { transform-origin: 49px 22px; animation: ic-pendulo 1.6s var(--vai-e-volta) infinite; }
+.ic-embolo { animation: ic-embolo 1.4s var(--vai-e-volta) infinite; }
+.ic-liquido { transform-origin: 32px 46px; transform-box: view-box; animation: ic-liquido 1.4s var(--vai-e-volta) infinite; }
+.ic-bolha { animation: ic-bolha 1.6s ease-out infinite; }
+.ic-bolha--2 { animation-delay: 0.5s; }
+.ic-bolha--3 { animation-delay: 1s; }
+.ic-varredura { animation: ic-varre 1.3s linear infinite alternate; }
+.ic-balanca { transform-origin: 32px 32px; animation: ic-balanca 1.5s var(--vai-e-volta) infinite; }
+.ic-brilho { transform-origin: 50px 10px; animation: ic-brilho 1.8s ease-out infinite; }
+.ic-bate { transform-origin: 32px 34px; animation: ic-bate 1.2s ease-out infinite; }
+.ic-pulso { animation: ic-pulso 1.2s linear infinite; }
+@keyframes ic-sobe { 0%, 100% { translate: 0 3px; } 50% { translate: 0 -3px; } }
+@keyframes ic-quica { 0%, 100% { translate: 0 6px; animation-timing-function: cubic-bezier(0, 0, 0.4, 1); } 50% { translate: 0 -8px; animation-timing-function: cubic-bezier(0.6, 0, 1, 1); } }
+.ic-sobe { animation: ic-sobe 1.8s ease-in-out infinite; }
+.ic-quica { animation: ic-quica 0.9s infinite; }
+.icone * { transform-box: view-box; }
+
+@media (max-width: 760px) {
+  .servicos__corpo { height: calc(6 * 236px + 200px); }
+  .servico { top: calc(var(--i) * 236px + 110px); }
+  .servico { left: 50%; }
+  .servico__nome { font-size: calc(30 * var(--su)); }
+  .servico__balao { width: 230px; max-width: none; font-size: 13px; left: 50%; margin-left: -115px; }
+  .fio__base, .fio__tinta { stroke-width: 14; }
+}

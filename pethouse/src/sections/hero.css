@@ -1,0 +1,78 @@
+/* Hero: cena de uma tela (--u acompanha a tela pela largura e pela altura, para o conjunto caber sempre). Título em
+   duas linhas no alto, pílulas pretas tortas por cima das letras, a ilustração andando embaixo, com os pés na dobra, e
+   dois laços grossos da tinta saindo pelas bordas. O fundo do hero passa da dobra (--sobra): é ali que a fita do
+   slogan entra, fora da primeira tela. */
+:root { --u: min(100vw / 1440, 100svh / 900); --sobra: calc(150 * var(--u)); }
+.hero {
+  position: relative; z-index: 1;
+  height: calc(100svh + var(--sobra)); min-height: calc(600 * var(--u));
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: calc(100 * var(--u));
+  background: var(--fundo-hero);
+  overflow: clip;
+}
+.hero__topo { position: relative; z-index: 2; }
+.hero__titulo { font-size: calc(140 * var(--u)); color: var(--tinta); text-align: center; }
+.hero__mascara { display: block; overflow: clip; padding: 0.1em 0.06em 0.02em; margin: -0.1em -0.06em -0.02em; }
+.hero__linha { display: block; }
+
+.hero__pilulas { position: absolute; inset: 0; pointer-events: none; }
+.hero__pilula { position: absolute; }
+.hero__pilula--1 { left: -6%; top: 47%; }
+.hero__pilula--2 { left: 52%; top: -7%; }
+.hero__pilula--3 { right: -9%; bottom: -6%; }
+
+.hero__cena { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%; margin: calc(16 * var(--u)) 0 var(--sobra); mix-blend-mode: multiply; }
+.hero__poster, .hero__video {
+  position: absolute; left: 0; right: 0; bottom: calc(-10 * var(--u)); top: 0;
+  width: 100%; height: calc(100% + 10 * var(--u));
+  object-fit: contain; object-position: 50% 100%;
+}
+.hero__video { opacity: 0; }
+.hero.is-video .hero__video { opacity: 1; }
+.hero.is-video .hero__poster { visibility: hidden; }
+/* com WebGL (gl/traco.js) o desenho sai do canvas, já sem o papel e na tinta do tema; o vídeo segue tocando quase
+   transparente (o Safari pausa vídeo que não aparece) */
+.hero__canvas { position: absolute; left: 0; top: 0; max-width: none; opacity: 0; pointer-events: none; }
+.hero.is-gl .hero__cena { mix-blend-mode: normal; }
+.hero.is-gl .hero__canvas { opacity: 1; }
+.hero.is-gl .hero__poster { visibility: hidden; }
+.hero.is-gl .hero__video { opacity: 0.001; }
+
+.hero__laco { position: absolute; z-index: 0; overflow: visible; pointer-events: none; }
+.hero__laco path { fill: none; stroke: var(--tinta); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.hero__laco--esq { left: calc(-58 * var(--u)); top: calc(250 * var(--u)); width: calc(230 * var(--u)); }
+.hero__laco--dir { right: calc(-70 * var(--u)); top: calc(150 * var(--u)); width: calc(250 * var(--u)); }
+
+/* Fita do slogan: atravessa o pé do hero e o começo da página, se desenha da direita para a esquerda ao entrar na
+   tela (motion/fita.js) e o texto corre sem parar pelo caminho. */
+.fita {
+  position: relative; z-index: 2;
+  height: calc(300 * 100vw / 1440); margin-top: calc(-1 * var(--sobra)); margin-bottom: calc(-90 * 100vw / 1440);
+  pointer-events: none; overflow-x: clip;
+}
+.fita__svg { width: 100%; height: 100%; overflow: visible; }
+.fita__faixa, .fita__mascara { fill: none; stroke-width: 104; stroke-linecap: butt; }
+.fita__faixa { stroke: var(--tinta); }
+.fita__mascara { stroke: #fff; }
+.fita__texto {
+  font-family: var(--f); font-stretch: 75%; font-weight: 800; font-size: 54px; text-transform: uppercase;
+  letter-spacing: 0.01em; fill: var(--sobre-tinta);
+}
+
+@media (max-width: 760px) {
+  :root { --u: min(100vw / 390, 100svh / 760); --sobra: calc(90 * var(--u)); }
+  .hero { padding-top: calc(118 * var(--u)); }
+  .hero__titulo { font-size: calc(68 * var(--u)); }
+  .hero__pilula { font-size: calc(13 * var(--u)); }
+  .hero__pilula--1 { left: -4%; top: auto; bottom: -26%; }
+  .hero__pilula--2 { left: 44%; top: -14%; }
+  .hero__pilula--3 { right: -4%; bottom: -52%; }
+  .hero__cena { margin-top: calc(56 * var(--u)); }
+  .hero__poster { object-fit: cover; object-position: 50% 100%; }
+  .hero__laco path { stroke-width: 36; }
+  .hero__laco--esq { left: calc(-70 * var(--u)); top: calc(250 * var(--u)); width: calc(110 * var(--u)); }
+  .hero__laco--dir { right: calc(-80 * var(--u)); top: calc(80 * var(--u)); width: calc(120 * var(--u)); }
+  .fita { height: calc(300 * 100vw / 900); margin-bottom: calc(-40 * 100vw / 900); }
+  .fita__svg { width: 160%; margin-left: -30%; }
+}
