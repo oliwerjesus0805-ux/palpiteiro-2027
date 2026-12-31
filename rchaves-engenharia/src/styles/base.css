@@ -1,0 +1,94 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: none; -webkit-tap-highlight-color: transparent; background: var(--fundo); }
+html::-webkit-scrollbar { display: none; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--f-texto);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 4px; border-radius: 2px; }
+
+.pular { position: fixed; left: 12px; top: 12px; z-index: 100; padding: 10px 14px; background: var(--texto); color: var(--fundo); font-size: 14px; transform: translateY(-160%); }
+.pular:focus-visible { transform: none; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* O palco: canvas fixo por cima do fundo das seções e por baixo do texto delas. As seções não criam contexto de
+   empilhamento (sem z-index, transform ou opacity nelas), então o fundo delas fica embaixo do canvas e o texto,
+   posicionado com z-index 2, em cima. Altura em lvh, presa no alto: no celular a barra do navegador some e volta
+   rolando, e o canvas não pode mudar de tamanho com ela (esticaria a imagem e refaria os alvos no meio do gesto). */
+.palco { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; }
+.palco__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sem-3d .palco { display: none; }
+
+/* linhas de título (a barra da revelação corre sobre cada uma). Sem recorte: o Safari não tem overflow-clip-margin e
+   cortava rente à caixa as pernas do g, j, p e ç. O span tem folga embaixo (devolvida pela margem negativa) para a
+   perna ficar dentro da caixa dele: a camada da GPU de um texto animado não corta o que está na caixa. */
+.linha { display: block; padding-bottom: 0.03em; }
+.linha > span { display: block; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
+/* Revelação em barra: uma barra da cor do texto cresce sobre a linha e sai pelo outro lado, deixando o texto. Por
+   marco (tempo), nunca presa à rolagem. */
+.revela .linha { position: relative; width: fit-content; }
+.js .revela .linha::after {
+  content: ''; position: absolute; left: -0.04em; right: -0.04em; top: 0.08em; bottom: 0.06em;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+.js .revela .linha > span { opacity: 0; }
+.js .revela.is-visto .linha::after { animation: barra 0.9s var(--troca) both; animation-delay: calc(var(--i, 0) * 0.07s); }
+.js .revela.is-visto .linha > span { opacity: 1; transition: opacity 0s linear calc(0.45s + var(--i, 0) * 0.07s); }
+.js .revela p { opacity: 0; transform: translate3d(0, 10px, 0); }
+.js .revela.is-visto p { opacity: 1; transform: none; transition: opacity 0.7s var(--entra) 0.35s, transform 0.9s var(--entra) 0.35s; }
+@keyframes barra {
+  0% { transform: scaleX(0); transform-origin: 0 50%; }
+  48% { transform: scaleX(1); transform-origin: 0 50%; }
+  52% { transform: scaleX(1); transform-origin: 100% 50%; }
+  100% { transform: scaleX(0); transform-origin: 100% 50%; }
+}
+.reduzido .revela .linha::after { display: none; }
+.reduzido .revela .linha > span, .reduzido .revela p { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* barra de rolagem própria (motion/scrollbar.js): fio que aparece ao rolar; difference para ler no claro e no escuro */
+.sbar { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 60; pointer-events: none; mix-blend-mode: difference; }
+.sbar__thumb { position: absolute; right: 0; width: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.55); opacity: 0; transition: opacity 0.4s, width 0.2s; }
+.sbar.is-on .sbar__thumb { opacity: 1; }
+.tem-mouse .sbar { pointer-events: auto; }
+.tem-mouse .sbar:hover .sbar__thumb, .sbar.is-drag .sbar__thumb { width: 6px; opacity: 1; }
+.sbar.is-none { display: none; }
+
+/* com a página rolando debaixo de um cursor parado, nenhum hover acende (motion/rolando.js) */
+@media (hover: hover) { .rolando .topo__nav a:hover, .rolando .hero__botao:hover { background: transparent; color: inherit; } }
+
+/* o arco preso, invisível: só dá a medida ao palco */
+.palco__arco { position: absolute; left: 50%; top: var(--arco-topo); width: var(--arco-w); height: var(--arco-h); transform: translateX(-50%); visibility: hidden; }
+
+/* botões de texto com seta (fecho e afins) */
+.botao {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 18px;
+  height: 50px; padding: 0 16px 0 20px; font-size: 15px; font-weight: 500; border-radius: 2px;
+  transition: background-color 0.3s var(--entra), color 0.3s var(--entra), border-color 0.3s var(--entra), transform 0.2s var(--entra);
+}
+.botao svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; transition: transform 0.4s var(--entra); }
+.botao:active { transform: scale(0.98); }
+.botao--cheio { background: var(--tinta); color: var(--texto); }
+.botao--linha { border: 1px solid rgba(13, 22, 38, 0.34); }
+@media (hover: hover) {
+  .botao:hover svg { transform: translate(2px, -2px); }
+  .botao--cheio:hover { background: #1d2c47; }
+  .botao--linha:hover { background: var(--tinta); color: var(--texto); border-color: var(--tinta); }
+}
+.junto { white-space: nowrap; }
+p, dd { text-wrap: pretty; }

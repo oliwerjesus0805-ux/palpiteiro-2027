@@ -1,0 +1,29 @@
+/* Serviços: a parede creme com a luz de uma janela, numa camada presa à tela (fica por baixo do palco). */
+.servicos { height: 210svh; background: var(--creme); }
+.servicos__fundo { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; }
+.servicos__luz {
+  position: absolute; left: -6vw; top: 8svh; width: 44vw; height: 92svh;
+  transform: skewX(-16deg) rotate(-4deg); filter: blur(22px); opacity: 0.9;
+  /* quatro vidros com os caixilhos em sombra */
+  background:
+    linear-gradient(90deg, transparent 47.5%, var(--creme) 47.5% 52.5%, transparent 52.5%),
+    linear-gradient(180deg, transparent 45%, var(--creme) 45% 50%, transparent 50%),
+    radial-gradient(120% 90% at 40% 40%, var(--luz) 0 55%, transparent 80%);
+}
+.servicos__luz::after {
+  content: ''; position: absolute; inset: 12% -40% 0 70%; filter: blur(30px);
+  background: radial-gradient(60% 50% at 30% 50%, rgba(250, 244, 232, 0.8), transparent 70%);
+}
+@media (max-width: 760px) {
+  .servicos { height: 190svh; }
+  .servicos__luz { left: -30vw; width: 90vw; top: 4svh; height: 70svh; }
+}
+
+/* nomes de serviço mais longos que os das etapas: letra menor, e no celular numa linha só (o texto vem logo embaixo) */
+.servicos .carrossel__nome h3 { font-size: calc(38 * var(--u)); }
+@media (min-width: 761px) and (max-width: 1180px) { .servicos .carrossel__nome h3 { font-size: 28px; } }
+@media (max-width: 760px) {
+  .servicos .carrossel__nome { top: calc(var(--arco-topo) + var(--arco-h) + 24px); }
+  .servicos .carrossel__nome h3 { display: flex; justify-content: center; gap: 0.26em; font-size: min(20px, 5.1vw); letter-spacing: -0.03em; white-space: nowrap; }
+  .servicos .carrossel__nome h3 .linha { margin-inline: 0; }
+}

@@ -1,0 +1,87 @@
+/* Cenas presas do palco (serviços e processo): a seção sobe por trás do arco fixo; título no alto, nome à esquerda,
+   texto à direita, setas nas bordas e a barra-botão no pé. Escala de cena (--u), texto até 72 no título. */
+.cena { position: relative; color: var(--tinta); }
+.cena__tela { position: sticky; top: 0; z-index: 2; height: 100svh; }
+.cena__titulo {
+  position: absolute; left: 0; right: 0; top: var(--arco-topo); transform: translateY(calc(-100% - 14px));
+  font-size: calc(64 * var(--u)); line-height: 0.95; font-weight: 600; letter-spacing: -0.05em; text-align: center;
+}
+.cena__titulo .linha { margin-inline: auto; }
+.carrossel { position: absolute; inset: 0; pointer-events: none; }
+.carrossel > * { pointer-events: auto; }
+.carrossel__item { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.carrossel__item.is-ativo { visibility: visible; }
+.carrossel__item.is-ativo > * { pointer-events: auto; }
+.carrossel__nome, .carrossel__texto { position: absolute; top: calc(var(--arco-topo) + var(--arco-h) * 0.5); transform: translateY(-50%); }
+.carrossel__nome { left: calc(var(--margem) + 56px + 26px); max-width: calc(50vw - var(--arco-w) / 2 - var(--margem) - 100px); }
+.carrossel__nome h3 { font-size: calc(46 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.042em; }
+.carrossel__sub { margin-top: calc(12 * var(--u)); font-size: max(13px, calc(14 * var(--u))); color: var(--tinta-2); }
+.carrossel__texto { right: calc(var(--margem) + 56px + 26px); width: max(220px, calc(250 * var(--u))); }
+.carrossel__rotulo { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.carrossel__texto p:not(.carrossel__rotulo) { font-size: max(14px, calc(15 * var(--u))); line-height: 1.55; color: var(--tinta-2); }
+
+/* z-index: no celular o nome do item fica na mesma altura das setas e, vindo depois no HTML, engolia o toque */
+.seta {
+  position: absolute; z-index: 1; top: calc(var(--arco-topo) + var(--arco-h) * 0.5); transform: translateY(-50%);
+  width: 56px; height: 56px; border-radius: 999px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.5); border: 1px solid var(--fio-escuro); color: var(--tinta);
+  transition: background-color 0.3s var(--entra), color 0.3s var(--entra), border-color 0.3s var(--entra), transform 0.2s var(--entra);
+}
+.seta svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 0.35s var(--entra); }
+.seta--ant { left: var(--margem); }
+.seta--prox { right: var(--margem); }
+@media (hover: hover) {
+  .seta:hover { background: var(--tinta); color: var(--texto); border-color: var(--tinta); }
+  .seta--ant:hover svg { transform: translateX(-3px); }
+  .seta--prox:hover svg { transform: translateX(3px); }
+  .barra:hover { background: #1d2c47; }
+  .barra:hover svg { transform: translate(2px, -2px); }
+}
+.seta:active { transform: translateY(-50%) scale(0.94); }
+
+.barra {
+  position: absolute; left: 50%; bottom: max(14px, 2.4svh); transform: translateX(-50%);
+  width: max(360px, calc(var(--arco-w) + 60px)); height: 52px; padding: 0 18px 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--tinta); color: var(--texto); font-size: 15px; font-weight: 500;
+  transition: background-color 0.3s var(--entra), transform 0.2s var(--entra);
+}
+.barra svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; transition: transform 0.4s var(--entra); }
+.barra:active { transform: translateX(-50%) scale(0.99); }
+.js .cena .barra, .js .cena .seta { opacity: 0; transition: opacity 0.6s var(--entra) 0.3s, background-color 0.3s var(--entra), color 0.3s var(--entra), border-color 0.3s var(--entra), transform 0.2s var(--entra); }
+.js .cena__tela.is-visto .barra, .js .cena__tela.is-visto .seta { opacity: 1; }
+@media (hover: hover) {
+  .rolando .seta:hover { background: rgba(255, 255, 255, 0.5); color: var(--tinta); border-color: var(--fio-escuro); }
+  .rolando .barra:hover { background: var(--tinta); }
+}
+
+/* telas de notebook pequeno: nome e texto descem para os cantos de baixo, as setas ficam ao lado do arco */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .carrossel__nome, .carrossel__texto { top: auto; bottom: calc(max(14px, 2.4svh) + 52px + 28px); transform: none; }
+  .carrossel__nome { left: var(--margem); max-width: calc(50vw - var(--arco-w) / 2 - var(--margem) - 20px); }
+  .carrossel__nome h3 { font-size: 32px; }
+  .carrossel__texto { right: var(--margem); width: min(250px, calc(50vw - var(--arco-w) / 2 - var(--margem) - 20px)); }
+}
+
+@media (max-width: 760px) {
+  .cena__titulo { font-size: calc(40 * var(--u)); transform: translateY(calc(-100% - 12px)); }
+  .carrossel__nome, .carrossel__texto { position: absolute; left: var(--margem); right: var(--margem); transform: none; text-align: center; max-width: none; width: auto; }
+  .carrossel__nome { top: calc(var(--arco-topo) + var(--arco-h) + 18px); }
+  .carrossel__nome h3 { font-size: 30px; }
+  .carrossel__nome h3 .linha { margin-inline: auto; }
+  .carrossel__sub { margin-top: 6px; font-size: 13px; }
+  .carrossel__texto { top: calc(var(--arco-topo) + var(--arco-h) + 92px); }
+  .carrossel__rotulo { display: none; }
+  .carrossel__texto p:not(.carrossel__rotulo) { font-size: 14px; line-height: 1.5; }
+  .seta { width: 44px; height: 44px; top: calc(var(--arco-topo) + var(--arco-h) + 18px + 22px); }
+  .seta svg { width: 19px; height: 19px; }
+  .barra { width: calc(100vw - 2 * var(--margem)); height: 48px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+
+/* tablet em pé: nome e texto lado a lado embaixo do arco */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .carrossel__nome, .carrossel__texto { top: calc(var(--arco-topo) + var(--arco-h) + 40px); bottom: auto; }
+  .carrossel__nome { max-width: calc(50vw - var(--margem) - 20px); }
+  .carrossel__texto { width: calc(50vw - var(--margem) - 20px); }
+  .carrossel__texto p:not(.carrossel__rotulo) { font-size: 16px; }
+}

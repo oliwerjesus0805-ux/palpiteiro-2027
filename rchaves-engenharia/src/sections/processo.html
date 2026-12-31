@@ -1,0 +1,52 @@
+<!-- Processo: cena na página azul-clara, que passa sem prender a rolagem. O miolo do arco vira planta técnica e a maquete
+     do projeto passa pelos quatro desenhos das etapas (croqui, maquete branca, desenho técnico, obra) pelas setas. -->
+<section class="processo cena" id="processo" data-cena data-tom="claro" aria-labelledby="processo-titulo">
+  <div class="cena__tela processo__tela">
+    <h2 class="cena__titulo revela" id="processo-titulo"><span class="linha"><span>Processo</span></span></h2>
+    <div class="carrossel" data-carrossel="processo" role="group" aria-roledescription="carrossel" aria-label="Etapas do trabalho">
+      <button class="seta seta--ant" type="button" data-passo="-1" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button>
+      <button class="seta seta--prox" type="button" data-passo="1" aria-label="Próxima etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      <div class="carrossel__item is-ativo" role="group" aria-roledescription="item" aria-label="1 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Conversa</span></span></h3>
+          <p class="carrossel__sub">Pelo WhatsApp</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">O imóvel e o que falta</p>
+          <p>Você conta o que quer construir ou regularizar e mostra os documentos que já tem. Daí sai o orçamento.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="2 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Projeto</span></span></h3>
+          <p class="carrossel__sub">Arquitetônico e complementares</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">A casa desenhada</p>
+          <p>A ideia vira planta e volume. É a hora de mudar parede, janela e escada, enquanto tudo ainda é desenho.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="3 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Aprovação</span></span></h3>
+          <p class="carrossel__sub">Alvará de construção</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">O projeto na prefeitura</p>
+          <p>O projeto segue para análise do município. Com o alvará emitido, a obra pode começar.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="4 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Habite-se</span></span></h3>
+          <p class="carrossel__sub">Conclusão da obra</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">O documento da casa pronta</p>
+          <p>Terminada a obra, vem o Habite-se: o município confirma que a construção pode ser ocupada.</p>
+        </div>
+      </div>
+    </div>
+    <a class="barra" href="#duvidas"><span>Ver as dúvidas mais comuns</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>

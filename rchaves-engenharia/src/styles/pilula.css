@@ -1,0 +1,19 @@
+/* Pílula do cursor (só no mouse): a miniatura e o nome do projeto; perto das bordas, as setas de troca. */
+.pilula { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; will-change: transform; }
+.pilula__corpo {
+  width: max-content;
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.4); opacity: 0;
+  background: #f7f4ee; color: #12100e; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.25s var(--entra), transform 0.45s var(--entra);
+}
+.pilula.is-on .pilula__corpo { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.pilula__projeto, .pilula__seta { display: none; align-items: center; white-space: nowrap; }
+.pilula__projeto { gap: 12px; padding: 7px 16px 7px 7px; }
+.pilula__mini { width: 64px; height: 44px; border-radius: 7px; object-fit: cover; }
+.pilula__nome { font-size: 14px; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; max-width: 9.5em; white-space: normal; }
+.pilula__seta { gap: 12px; padding: 12px 16px; font-size: 13px; font-weight: 500; line-height: 1.1; }
+.pilula__seta svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.pilula[data-modo="projeto"] .pilula__projeto,
+.pilula[data-modo="ant"] .pilula__seta--ant,
+.pilula[data-modo="prox"] .pilula__seta--prox { display: flex; }
+@media (hover: none) { .pilula { display: none; } }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RChaves Engenharia · Engenheiro civil em Joinville/SC</title>
+  <meta name="description" content="Engenheiro civil em Joinville e Araquari/SC: projetos arquitetônicos e complementares, regularização de imóveis, alvará de construção e Habite-se.">
+  <meta name="theme-color" content="#070d19">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="RChaves Engenharia · Engenheiro civil em Joinville/SC">
+  <meta property="og:description" content="Projetos, regularização de imóveis, alvará de construção e Habite-se em Joinville e Araquari.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "RChaves Engenharia",
+    "alternateName": "Engenheiro Civil Rafael Chaves Amorim",
+    "telephone": "+55-47-98815-0983",
+    "address": { "@type": "PostalAddress", "streetAddress": "R. Pref. Aristides Largura, 68, sala 08, América", "addressLocality": "Joinville", "addressRegion": "SC", "postalCode": "89204-145", "addressCountry": "BR" },
+    "geo": { "@type": "GeoCoordinates", "latitude": -26.284255, "longitude": -48.848415 },
+    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
+    "areaServed": ["Joinville", "Araquari"],
+    "sameAs": ["https://www.instagram.com/rchavesamorimengenhariacivil/"]
+  }
+  </script>
+  <!-- Primeira pintura: o escuro do hero e o arco da abertura já no lugar, antes de qualquer JS. Se o JS não subir em
+       6 s, a trava cai e a página aparece inteira, sem o 3D. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__siteVivo) { d.classList.remove('js'); d.classList.add('sem-3d'); } }, 6000);
+    })();
+  </script>
+  <style>
+    html { background: #070d19; color: #f3efe6; }
+    body { margin: 0; }
+    .abertura { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #070d19; }
+    .abertura__arco { display: block; width: 72px; height: auto; overflow: visible; }
+    .abertura__cheio { fill: #d9a441; opacity: 0; }
+    .abertura__traco { fill: none; stroke: #f3efe6; stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    .abertura__guia { fill: none; stroke: #f3efe6; stroke-opacity: 0.16; stroke-width: 1.2; }
+    .js .entra { opacity: 0; }
+    .sem-3d .abertura { display: none; }
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- @secao abertura -->
+
+  <!-- @secao topo -->
+
+  <div class="palco" aria-hidden="true">
+    <canvas class="palco__gl"></canvas>
+    <div class="palco__arco"></div>
+  </div>
+
+  <main id="conteudo">
+    <!-- @secao hero -->
+
+    <!-- @secao escritorio -->
+
+    <!-- @secao servicos -->
+
+    <!-- @secao processo -->
+
+    <!-- @secao duvidas -->
+
+    <!-- @secao fecho -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <div class="pilula" aria-hidden="true">
+    <div class="pilula__corpo">
+      <div class="pilula__projeto"><img class="pilula__mini" alt="" width="64" height="44"><span class="pilula__nome"></span></div>
+      <div class="pilula__seta pilula__seta--ant"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></svg><span>Maquete<br>anterior</span></div>
+      <div class="pilula__seta pilula__seta--prox"><span>Próxima<br>maquete</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

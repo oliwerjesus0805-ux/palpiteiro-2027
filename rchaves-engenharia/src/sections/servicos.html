@@ -1,0 +1,53 @@
+<!-- Serviços: cena presa na página creme, com a luz de uma janela na parede. O arco do palco (canvas fixo) mostra o céu
+     e uma maquete branca por serviço; as setas trocam o serviço, o texto e a maquete. -->
+<section class="servicos cena" id="servicos" data-cena data-tom="claro" aria-labelledby="servicos-titulo">
+  <div class="servicos__fundo" aria-hidden="true"><span class="servicos__luz"></span></div>
+  <div class="cena__tela servicos__tela">
+    <h2 class="cena__titulo revela" id="servicos-titulo"><span class="linha"><span>Serviços</span></span></h2>
+    <div class="carrossel" data-carrossel="servicos" role="group" aria-roledescription="carrossel" aria-label="Serviços">
+      <button class="seta seta--ant" type="button" data-passo="-1" aria-label="Serviço anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button>
+      <button class="seta seta--prox" type="button" data-passo="1" aria-label="Próximo serviço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      <div class="carrossel__item is-ativo" role="group" aria-roledescription="item" aria-label="1 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Projeto</span></span> <span class="linha"><span>arquitetônico</span></span></h3>
+          <p class="carrossel__sub">Plantas, cortes e fachadas</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">A casa no papel</p>
+          <p>O desenho que define a construção: ambientes, medidas, aberturas e a posição da casa no terreno.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="2 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Projetos</span></span> <span class="linha"><span>complementares</span></span></h3>
+          <p class="carrossel__sub">O que a parede esconde</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Junto com o arquitetônico</p>
+          <p>Os projetos técnicos que acompanham o arquitetônico. No orçamento você fica sabendo quais a sua obra pede.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="3 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Regularização</span></span></h3>
+          <p class="carrossel__sub">Imóveis já construídos</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Casa pronta sem papel</p>
+          <p>Para o imóvel que foi construído ou ampliado sem aprovação, ou que não bate mais com o documento.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="4 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Alvará e</span></span> <span class="linha"><span>Habite-se</span></span></h3>
+          <p class="carrossel__sub">Antes e depois da obra</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Do terreno à entrega</p>
+          <p>O alvará de construção para começar a obra. O Habite-se e a conclusão de projeto para encerrar.</p>
+        </div>
+      </div>
+    </div>
+    <a class="barra" href="https://wa.me/5547988150983?text=Ol%C3%A1%2C%20Rafael.%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Pedir orçamento no WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>

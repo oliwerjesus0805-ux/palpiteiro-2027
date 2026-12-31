@@ -1,0 +1,46 @@
+/* Cores em papéis. A cor do projeto (--cor, --cor-funda) é trocada pelo JS a cada projeto. */
+:root {
+  --fundo: #070d19;
+  --texto: #f3efe6;
+  --texto-2: rgba(243, 239, 230, 0.74);
+  --texto-3: rgba(243, 239, 230, 0.5);
+  --fio: rgba(243, 239, 230, 0.22);
+  --tinta: #0d1626;
+  --tinta-2: rgba(13, 22, 38, 0.72);
+  --tinta-3: rgba(13, 22, 38, 0.52);
+  --fio-escuro: rgba(13, 22, 38, 0.18);
+  --creme: #ece5d6;       /* serviços: parede com a luz da janela */
+  --luz: #faf4e8;
+  --prancha: #c6d2e3;     /* processo */
+  --papel: #f8f8f6;       /* dúvidas e atendimento */
+  --cor: #d9a441;
+  --cor-funda: #3f2a0c;
+
+  --f-texto: 'Host Grotesk Variable', 'Host Grotesk', system-ui, sans-serif;
+  --margem: clamp(20px, 3.6vw, 64px);
+  /* escala de cena (hero e cenas presas): 1 unidade = 1 px numa tela de 1440 de largura */
+  --u: calc(100vw / 1440);
+  /* escala de site (seções comuns): 1 px de design até 1280, encolhe abaixo */
+  --su: min(1px, 100vw / 1280);
+
+  /* o arco preso no meio da tela (o palco WebGL lê o .palco__arco, que usa estas medidas) */
+  --arco-h: 69svh;
+  --arco-w: calc(var(--arco-h) / 1.18);
+  --arco-topo: 19.5svh;
+
+  --entra: cubic-bezier(0.25, 1, 0.5, 1);   /* easeOutQuart */
+  --troca: cubic-bezier(0.76, 0, 0.24, 1);  /* easeInOutQuart */
+}
+@media (max-width: 760px) {
+  :root {
+    --u: calc(100vw / 390);
+    --su: min(1px, 100vw / 390);
+    --arco-w: min(62vw, 36svh);
+    --arco-h: calc(var(--arco-w) * 1.18);
+    --arco-topo: calc(136px + env(safe-area-inset-top));
+  }
+}
+/* tablet em pé: o arco encolhe para o nome e o texto das cenas caberem embaixo dele (cena.css) */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  :root { --arco-w: min(58vw, 40svh); --arco-h: calc(var(--arco-w) * 1.18); --arco-topo: 17svh; }
+}
