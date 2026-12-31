@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Desenha as imagens da seção "Quem é a Green" a partir das maquetes 3D. Só para desenvolvimento: não entra no dist/.
+     npm run dev, abrir /ferramentas/imagens.html?m=escavadeira (ou corte, carregadeira) e salvar o canvas. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Imagens das maquetes</title><style>body{margin:0}canvas{display:block}</style></head>
+<body><script type="module">
+  import * as THREE from 'three';
+  import { materiais } from '/src/gl/brancas.js';
+  import { corteEsgoto, escavadeira, carregadeira } from '/src/gl/maquinas.js';
+
+  const MAQUETES = {
+    escavadeira: { faz: escavadeira, w: 1200, h: 900, fundo: '#cfe3cd', giro: -30, eleva: 17, alvo: [0.02, 0.2, 0], campo: 1.0 },
+    corte: { faz: corteEsgoto, w: 900, h: 1035, fundo: '#dfe9da', giro: -24, eleva: 13, alvo: [0.02, 0.2, 0], campo: 1.16 },
+    carregadeira: { faz: carregadeira, w: 1200, h: 900, fundo: '#cfe3cd', giro: -34, eleva: 19, alvo: [0, 0.16, 0], campo: 1.0 },
+  };
+  const nome = new URLSearchParams(location.search).get('m') || 'escavadeira';
+  const M = MAQUETES[nome];
+  const mat = materiais();
+  if (nome === 'carregadeira') mat.corpo.color.set('#2a2e2d');
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  r.setSize(M.w, M.h);
+  r.shadowMap.enabled = true;
+  r.shadowMap.type = THREE.PCFShadowMap;
+  document.body.append(r.domElement);
+  const cena = new THREE.Scene();
+  cena.background = new THREE.Color(M.fundo);
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  chao.rotation.x = -Math.PI / 2;
+  chao.receiveShadow = true;
+  const obj = M.faz(mat);
+  obj.rotation.y = THREE.MathUtils.degToRad(M.giro);
+  cena.add(chao, obj, new THREE.HemisphereLight('#f4f6fb', '#c9bfae', 1.55));
+  const sol = new THREE.DirectionalLight('#fff1dc', 2.6);
+  sol.position.set(-0.9, 1.7, 1.1);
+  sol.castShadow = true;
+  sol.shadow.mapSize.set(4096, 4096);
+  Object.assign(sol.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 0.1, far: 5 });
+  sol.shadow.bias = -0.0004;
+  sol.shadow.normalBias = 0.004;
+  sol.shadow.radius = 4;
+  cena.add(sol);
+  const cam = new THREE.PerspectiveCamera(19, M.w / M.h, 0.1, 40);
+  const e = THREE.MathUtils.degToRad(M.eleva);
+  const d = M.campo / 2 / Math.tan(THREE.MathUtils.degToRad(9.5)) / Math.min(1, cam.aspect);
+  const alvo = new THREE.Vector3(...M.alvo);
+  cam.position.set(0, Math.sin(e) * d, Math.cos(e) * d).add(alvo);
+  cam.lookAt(alvo);
+  r.render(cena, cam);
+  window.pronto = true;
+</script></body></html>

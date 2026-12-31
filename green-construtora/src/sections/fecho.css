@@ -1,0 +1,23 @@
+/* Fecho: bloco na cor do projeto (troca com ele); a maquete pousa no arco branco que o palco desenha no lugar do
+   .fecho__arco. */
+.fecho { position: relative; background: var(--cor); color: var(--tinta); }
+.fecho__conteudo {
+  min-height: 100svh; max-width: 1360px; margin: 0 auto; padding: calc(120 * var(--su)) var(--margem) 0;
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px;
+}
+.fecho__texto { position: relative; z-index: 2; align-self: center; padding-bottom: 6svh; }
+.fecho__titulo { font-size: calc(72 * var(--su)); line-height: 1; font-weight: 600; letter-spacing: -0.048em; }
+.fecho__p { margin-top: calc(22 * var(--su)); max-width: 25em; font-size: calc(17 * var(--su)); line-height: 1.55; color: var(--tinta-2); }
+.fecho__botoes { margin-top: calc(34 * var(--su)); display: flex; flex-wrap: wrap; gap: 10px; }
+.fecho__arco { --h: min(64svh, 560px); width: calc(var(--h) / 1.18); height: var(--h); margin-right: calc(6vw - var(--margem)); margin-bottom: 7svh; }
+.sem-3d .fecho__arco { background: #f7f4ee; border-radius: 999px 999px 0 0; }
+
+@media (max-width: 760px) {
+  .fecho__conteudo { grid-template-columns: 1fr; padding-top: 96px; gap: 28px; min-height: 0; }
+  .fecho__texto { padding-bottom: 0; }
+  .fecho__titulo { font-size: 44px; }
+  .fecho__p { font-size: 15px; }
+  .fecho__botoes { flex-direction: column; }
+  .fecho__botoes .botao { width: 100%; }
+  .fecho__arco { width: min(66vw, 38svh); height: calc(min(66vw, 38svh) * 1.18); margin: 24px auto 32px; }
+}

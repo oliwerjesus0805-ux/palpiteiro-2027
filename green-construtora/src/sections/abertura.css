@@ -1,0 +1,12 @@
+.abertura { pointer-events: none; }
+/* traço de 1,5 px no arco de 72 (2 unidades do viewBox de 100); o cheio entra quando o traço fecha */
+.abertura__cheio { fill: var(--cor); opacity: 0; transition: opacity 0.3s var(--entra); }
+.abertura__traco {
+  fill: none; stroke: var(--texto); stroke-width: 2; stroke-linecap: butt;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: opacity 0.3s var(--entra);
+}
+/* a guia fraca (o risco de construção) já está lá na primeira pintura; o traço passa por cima dela */
+.abertura__guia { fill: none; stroke: var(--texto); stroke-opacity: 0.16; stroke-width: 1.2; transition: opacity 0.3s var(--entra); }
+.abertura.is-cheio .abertura__cheio { opacity: 1; }
+.abertura.is-cheio .abertura__traco, .abertura.is-cheio .abertura__guia { opacity: 0; }
+.abertura.is-fora { display: none; }

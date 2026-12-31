@@ -1,0 +1,3 @@
+/* Processo: página sálvia; o miolo do arco vira planta técnica (palco). Não prende a rolagem: a seção tem a altura
+   da tela e passa como as outras; as quatro etapas trocam pelas setas. */
+.processo { height: 100svh; background: var(--salvia); }

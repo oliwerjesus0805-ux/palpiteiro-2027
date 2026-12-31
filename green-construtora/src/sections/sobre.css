@@ -1,0 +1,45 @@
+/* A Green: seção comum (escala de site, --su), no branco. Três blocos em alturas desencontradas. */
+.sobre { position: relative; z-index: 2; background: var(--papel); color: var(--tinta); padding: calc(140 * var(--su)) var(--margem) calc(150 * var(--su)); }
+.sobre__conteudo { max-width: 1200px; margin: 0 auto; }
+.sobre__topo { text-align: center; }
+.sobre__titulo { font-size: calc(60 * var(--su)); line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; }
+.sobre__intro { margin: calc(16 * var(--su)) auto 0; max-width: 34em; text-wrap: balance; font-size: calc(17 * var(--su)); line-height: 1.5; color: var(--tinta-2); }
+.sobre__nota { display: inline-flex; align-items: center; gap: 8px; margin-top: calc(14 * var(--su)); min-height: 44px; font-size: 15px; font-weight: 500; }
+.sobre__nota svg { width: 18px; height: 18px; fill: var(--verde); }
+.sobre__nota span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--entra); }
+@media (hover: hover) { .sobre__nota:hover span { background-size: 100% 1px; } }
+.sobre__nota:active { opacity: 0.7; }
+.sobre__notas { margin-top: calc(56 * var(--su)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(28 * var(--su)); align-items: start; }
+.nota--baixa { margin-top: calc(72 * var(--su)); }
+.nota__link { display: block; border-radius: 2px; }
+.nota__foto { overflow: hidden; border-radius: 2px; background: #dfe9da; }
+.nota__foto--larga { aspect-ratio: 4 / 3; }
+.nota__foto--alta { aspect-ratio: 4 / 4.6; }
+.nota__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--entra); }
+@media (hover: hover) {
+  .nota__link:hover .nota__foto img { transform: scale(1.035); }
+  .nota__link:hover .nota__titulo { background-size: 100% 1px; }
+}
+.nota__rotulo { margin-top: calc(20 * var(--su)); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+.nota__titulo { margin-top: calc(10 * var(--su)); font-size: calc(20 * var(--su)); line-height: 1.22; font-weight: 600; letter-spacing: -0.025em; transition: color 0.3s var(--entra); }
+.nota__titulo { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--entra); display: inline; }
+.nota__texto { margin-top: calc(10 * var(--su)); font-size: calc(15 * var(--su)); line-height: 1.55; color: var(--tinta-2); }
+.nota__link:active .nota__foto img { transform: scale(1.02); }
+.js .nota { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.9s var(--entra), transform 1.1s var(--entra); }
+.js .nota.is-visto { opacity: 1; transform: none; }
+.js .nota:nth-child(2) { transition-delay: 0.08s; }
+.js .nota:nth-child(3) { transition-delay: 0.16s; }
+.reduzido .nota { opacity: 1 !important; transform: none !important; }
+@media (hover: hover) { .rolando .nota__link:hover .nota__foto img { transform: none; } }
+
+@media (max-width: 760px) {
+  .sobre { padding: 88px var(--margem) 96px; }
+  .sobre__titulo { font-size: 38px; }
+  .sobre__intro { font-size: 15px; }
+  .sobre__notas { grid-template-columns: 1fr; gap: 34px; margin-top: 32px; }
+  .nota--baixa { margin-top: 0; }
+  .nota__foto--larga, .nota__foto--alta { aspect-ratio: 16 / 9; }
+  .nota__rotulo { margin-top: 14px; }
+  .nota__titulo { font-size: 18px; }
+  .nota__texto { font-size: 15px; }
+}

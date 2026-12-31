@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Green Construtora e Engenharia · Esgoto, reformas e máquinas em Joinville</title>
+  <meta name="description" content="Regularização de esgoto com até 95% de subsídio, reformas de alto padrão e aluguel de mini escavadeira em Joinville. Orçamento pelo WhatsApp (47) 99239-0475.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Green Construtora e Engenharia · Joinville">
+  <meta property="og:description" content="Regularização de esgoto com até 95% de subsídio, reformas de alto padrão e aluguel de mini escavadeira.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Green Construtora e Engenharia",
+    "legalName": "GREEN CONSTRUTORA E ENGENHARIA LTDA",
+    "foundingDate": "2022-10-10",
+    "telephone": "+55 47 99239-0475",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Orestes Guimarães, 876, 4º andar, América",
+      "addressLocality": "Joinville",
+      "addressRegion": "SC",
+      "postalCode": "89204-060",
+      "addressCountry": "BR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": -26.289275, "longitude": -48.845115 },
+    "sameAs": ["https://www.instagram.com/green_construtora_engenharia"]
+  }
+  </script>
+  <!-- Primeira pintura: o escuro do hero e o arco da abertura já no lugar, antes de qualquer JS. Se o JS não subir em
+       6 s, a trava cai e a página aparece inteira, sem o 3D. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__greenVivo) { d.classList.remove('js'); d.classList.add('sem-3d'); } }, 6000);
+    })();
+  </script>
+  <style>
+    html { background: #0c0b0a; color: #f2ede4; }
+    body { margin: 0; }
+    .abertura { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #0c0b0a; }
+    .abertura__arco { display: block; width: 72px; height: auto; overflow: visible; }
+    .abertura__cheio { fill: #35b25f; opacity: 0; }
+    .abertura__traco { fill: none; stroke: #f2ede4; stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    .abertura__guia { fill: none; stroke: #f2ede4; stroke-opacity: 0.16; stroke-width: 1.2; }
+    .js .entra { opacity: 0; }
+    .sem-3d .abertura { display: none; }
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- @secao abertura -->
+
+  <!-- @secao topo -->
+
+  <div class="palco" aria-hidden="true">
+    <canvas class="palco__gl"></canvas>
+    <div class="palco__arco"></div>
+  </div>
+
+  <main id="conteudo">
+    <!-- @secao hero -->
+
+    <!-- @secao escritorio -->
+
+    <!-- @secao servicos -->
+
+    <!-- @secao processo -->
+
+    <!-- @secao sobre -->
+
+    <!-- @secao fecho -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <div class="pilula" aria-hidden="true">
+    <div class="pilula__corpo">
+      <div class="pilula__projeto"><img class="pilula__mini" alt="" width="64" height="44"><span class="pilula__nome"></span></div>
+      <div class="pilula__seta pilula__seta--ant"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></svg><span>Maquete<br>anterior</span></div>
+      <div class="pilula__seta pilula__seta--prox"><span>Próxima<br>maquete</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

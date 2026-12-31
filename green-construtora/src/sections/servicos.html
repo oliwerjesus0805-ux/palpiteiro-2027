@@ -1,0 +1,43 @@
+<!-- Serviços: cena presa na página clara, com a luz de uma janela na parede. O arco do palco (canvas fixo) mostra o céu
+     e uma maquete por serviço; as setas trocam o serviço, o texto e a maquete. -->
+<section class="servicos cena" id="servicos" data-cena data-tom="claro" aria-labelledby="servicos-titulo">
+  <div class="servicos__fundo" aria-hidden="true"><span class="servicos__luz"></span></div>
+  <div class="cena__tela servicos__tela">
+    <h2 class="cena__titulo revela" id="servicos-titulo"><span class="linha"><span>Serviços</span></span></h2>
+    <div class="carrossel" data-carrossel="servicos" role="group" aria-roledescription="carrossel" aria-label="Serviços da Green">
+      <button class="seta seta--ant" type="button" data-passo="-1" aria-label="Serviço anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button>
+      <button class="seta seta--prox" type="button" data-passo="1" aria-label="Próximo serviço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      <div class="carrossel__item is-ativo" role="group" aria-roledescription="item" aria-label="1 de 3">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Esgoto</span></span></h3>
+          <p class="carrossel__sub">Regularização hidrossanitária</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Até 95% de subsídio</p>
+          <p>Ligação do esgoto do imóvel à rede pública, com até 95% de subsídio. Pergunte pelo WhatsApp quais são as condições para o seu caso.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="2 de 3">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Reformas</span></span></h3>
+          <p class="carrossel__sub">Alto padrão</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Reforma, construção e engenharia</p>
+          <p>Reformas de alto padrão, construção de edifícios e serviços de engenharia, com mão de obra própria.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="3 de 3">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Máquinas</span></span></h3>
+          <p class="carrossel__sub">Por hora, diária ou semana</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Aluguel e terraplenagem</p>
+          <p>Aluguel de mini escavadeira. Terraplenagem, movimentação, limpeza e preparação de terreno, também com mini pá carregadeira.</p>
+        </div>
+      </div>
+    </div>
+    <a class="barra" href="https://wa.me/5547992390475?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>Pedir orçamento no WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
