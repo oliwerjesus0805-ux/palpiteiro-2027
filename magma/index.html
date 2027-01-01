@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oliwer · Web designer</title>
+  <meta name="description" content="Oliwer, web designer: criação de sites para empresas de todos os nichos.">
+  <meta name="theme-color" content="#2a2521">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: a página já no grafite e o título no lugar. A folha do site vem em <link> (segura a pintura
+       até chegar), nunca pelo JS. O que entra por marco só se esconde com o JS no ar (classe .js); se ele não subir em
+       4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__magmaViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #2a2521; color: #f5eee8; }
+    body { margin: 0; }
+    .js .marco { opacity: 0; }
+  </style>
+  <link rel="stylesheet" href="./src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#obras-titulo" data-abre="obras">Pular para a lista de projetos</a>
+  <canvas class="palco" aria-hidden="true"></canvas>
+
+  <!-- @secao barra -->
+
+  <main class="trilho">
+    <!-- @secao hero -->
+  </main>
+
+  <!-- @secao pe -->
+  <!-- @secao etiqueta -->
+  <!-- @secao case -->
+  <!-- @secao obras -->
+  <!-- @secao menu -->
+  <!-- @secao contato -->
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

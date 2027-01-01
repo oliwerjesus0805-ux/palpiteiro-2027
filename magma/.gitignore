@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# a licença da Zodiak não permite redistribuir o arquivo: baixe com `npm run fonte`
+src/fonts/*.woff2
+# guia do pacote, só para uso local
+CLAUDE.md

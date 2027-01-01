@@ -1,0 +1,43 @@
+/* o hero fica preso por cima da cena e some no começo do mergulho (por marco, não preso à rolagem) */
+.hero {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  display: grid; place-items: center;
+  transition: opacity 0.55s var(--curva), transform 0.8s var(--curva);
+}
+.hero.fora { opacity: 0; transform: scale(0.96); }
+.hero-titulo {
+  margin: 0; text-align: center; font-weight: 400;
+  font-size: clamp(26px, calc(min(100vw, 100vh) * 0.066), 64px);
+  line-height: 1.02; letter-spacing: -0.045em; color: var(--texto);
+  text-shadow: 0 2px 30px rgba(18, 8, 4, 0.55);
+}
+.hero-linha { display: block; }
+.hero-titulo em { font-size: 1.08em; letter-spacing: -0.02em; padding-right: 0.04em; }
+.hero-lado {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 240px; margin: 0; font-size: 15px; line-height: 1.42; color: var(--texto-2);
+}
+.hero-esq { left: var(--margem); }
+.hero-dir { right: var(--margem); }
+
+/* entrada: o título nasce no lugar (primeira pintura) e os textos dos lados chegam com a luz */
+.js .hero-lado { opacity: 0; transition: opacity 0.9s var(--curva) 0.25s; }
+.luz-acesa .hero-lado { opacity: 1; }
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero-lado { width: 180px; font-size: 14px; }
+}
+/* em pé: o texto em cima, o anel no vão entre ele e o botão de baixo, o título no buraco do anel. As contas do vão
+   (150 px em cima, 80 embaixo, raio até 60% da largura) são as mesmas do src/gl/camera.js */
+@media (orientation: portrait) {
+  .hero { bottom: auto; height: 100vh; height: 100svh; padding: 150px 0 80px; }
+  .hero-titulo { font-size: clamp(24px, min(8.1vw, calc(0.145 * min(60vw, (100vh - 230px) / 2))), 64px); }
+  .hero-lado { top: 76px; transform: none; width: auto; max-width: 330px; font-size: 15px; }
+  .hero-esq { left: var(--margem); right: var(--margem); }
+  .hero-dir { display: none; }
+}
+@supports (height: 100svh) {
+  @media (orientation: portrait) {
+    .hero-titulo { font-size: clamp(24px, min(8.1vw, calc(0.145 * min(60vw, (100svh - 230px) / 2))), 64px); }
+  }
+}

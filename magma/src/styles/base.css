@@ -1,0 +1,50 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--grafite); color: var(--texto); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--f-texto); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+em { font-family: var(--f-destaque); font-style: italic; font-weight: 400; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--brasa-quente); outline-offset: 3px; border-radius: 6px; }
+
+/* o palco fica preso atrás de tudo; a página só existe para dar o comprimento do mergulho */
+/* 100lvh: a barra do Safari aparecendo e sumindo não muda o tamanho do canvas (o WebGL não é realocado) */
+.palco { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+.mira .palco { cursor: pointer; }
+.trilho { position: relative; height: 260vh; height: 260svh; z-index: 1; pointer-events: none; }
+.trilho > * { pointer-events: auto; }
+
+.pular {
+  position: fixed; left: 12px; top: 12px; z-index: 100; padding: 10px 16px; border-radius: 999px;
+  background: var(--texto); color: var(--fundo); font-size: 14px; transform: translateY(-160%);
+  transition: transform 0.3s var(--curva);
+}
+.pular:focus-visible { transform: none; }
+
+/* barra de rolagem: a nativa sai (na página, no case e nos painéis) e a própria flutua por cima
+   (motion/barra-rolagem.js): um fio que aparece ao rolar e engrossa sob o mouse */
+html, .case-rolagem, .painel { scrollbar-width: none; }
+html::-webkit-scrollbar, .case-rolagem::-webkit-scrollbar, .painel::-webkit-scrollbar { display: none; }
+.rolagem { position: absolute; top: 8px; right: 3px; bottom: 8px; width: 12px; z-index: 5; pointer-events: none; }
+/* a da página e a dos painéis (que são a própria caixa que rola) ficam presas à tela; a do case mora fora da caixa */
+.rolagem-pagina, .painel > .rolagem { position: fixed; }
+.rolagem-pagina { z-index: 30; }
+.rolagem.vazia, .trava .rolagem-pagina { display: none; }
+/* a alça é larga para o mouse pegar; o fio visível é o ::after */
+.rolagem-alca { position: absolute; top: 0; right: 0; width: 12px; pointer-events: auto; cursor: grab; touch-action: none; }
+.rolagem-alca::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 2px; width: 4px; border-radius: 4px;
+  background: var(--texto); opacity: 0; transition: opacity 0.35s var(--curva), width 0.2s var(--curva);
+}
+.rolagem.acesa .rolagem-alca::after { opacity: 0.34; }
+.rolagem.arrasto .rolagem-alca { cursor: grabbing; }
+.rolagem.arrasto .rolagem-alca::after { width: 6px; opacity: 0.62; }
+@media (hover: hover) { .rolagem-alca:hover::after { width: 6px; opacity: 0.62; } }
+@media (hover: none) { .rolagem-alca { pointer-events: none; } }
+html.trava, html.trava body { overflow: hidden; }
